@@ -811,10 +811,24 @@ STAGES.forEach(s => {
   --sage:#93A0A5; --line:#D2D5D1;
 }
 h1,h2,h3{letter-spacing:-.015em}
-/* шаблонная колонка в 300px рассчитана на рисованный SVG;
-   настоящей карте с двенадцатью треками нужно больше места */
-@media (min-width:1100px){ .route{grid-template-columns:440px 1fr;gap:40px} }
-@media (min-width:1500px){ .route{grid-template-columns:540px 1fr} }
+body{font-size:17.5px;line-height:1.62}
+h3{font-size:17px}
+.stage-title{font-size:20px}
+.stage{padding:22px 24px}
+.wrap{max-width:1180px}
+/* Шаблонное правило .mapcard svg{width:100%;height:auto} рассчитано на рисованный
+   SVG-контур страны. У настоящего Leaflet оно ломает две вещи: раздувает флажок
+   в атрибуции до 167px и рвёт систему координат слоя, из-за чего треки уезжают
+   мимо экрана. Возвращаем SVG внутри карты размеры из его собственных атрибутов. */
+.mapcard #map svg{width:auto;height:auto;display:initial;max-width:none}
+.leaflet-control-attribution svg{width:12px!important;height:8px!important}
+
+/* Карта во всю ширину над карточками: в узкой колонке двенадцать треков
+   неразличимы, а карточки этапов теряют место. */
+.route{grid-template-columns:1fr!important;gap:28px}
+.mapcol{position:static!important}
+#map{height:min(78vh,620px)!important}
+@media (max-width:700px){ #map{height:min(64vh,460px)!important} }
 html,body{overscroll-behavior-x:none}
 body{overflow-x:clip}
 .leaflet-container{font-family:var(--body);background:var(--paper-2)}
@@ -856,12 +870,19 @@ window.__TRACKS = [{"id":"1","label":"1 · Тайбэй → Илань","color":
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom:17, attribution:'&copy; OpenStreetMap'
   }).addTo(map);
+  // Leaflet 1.9 держит в префиксе флажок-SVG — на карте он лишний
+  map.attributionControl.setPrefix('Leaflet');
 
-  var layers = {}, all = [];
+  var layers = {}, casings = {}, all = [];
   window.__TRACKS.forEach(function(t){
+    // белая подложка: на пёстрых тайлах OSM цветная линия без неё теряется
+    casings[t.id] = L.polyline(t.line, {
+      color:'#fff', weight:t.dashed?6:8, opacity:.9,
+      lineJoin:'round', lineCap:'round', interactive:false
+    }).addTo(map);
     var ln = L.polyline(t.line, {
-      color:t.color, weight:t.dashed?3:3.6, opacity:.85,
-      dashArray:t.dashed?'6,7':null, lineJoin:'round', lineCap:'round'
+      color:t.color, weight:t.dashed?3.5:5, opacity:1,
+      dashArray:t.dashed?'7,8':null, lineJoin:'round', lineCap:'round'
     }).addTo(map);
     ln.bindTooltip(t.label + ' · ' + t.km + ' км · +' + t.up + ' м', {sticky:true});
     ln.on('click', function(){
@@ -887,7 +908,8 @@ window.__TRACKS = [{"id":"1","label":"1 · Тайбэй → Илань","color":
   var pick = document.getElementById('daypick');
   function reset(){
     window.__TRACKS.forEach(function(t){
-      layers[t.id].setStyle({opacity:.85, weight:t.dashed?3:3.6});
+      layers[t.id].setStyle({opacity:1, weight:t.dashed?3.5:5});
+      casings[t.id].setStyle({opacity:.9, weight:t.dashed?6:8});
     });
     map.fitBounds(group.getBounds().pad(0.04));
     [].forEach.call(pick.children, function(b){ b.classList.remove('on'); });
@@ -903,8 +925,10 @@ window.__TRACKS = [{"id":"1","label":"1 · Тайбэй → Илань","color":
       b.title = t.label;
       b.onclick = function(){
         window.__TRACKS.forEach(function(o){
-          layers[o.id].setStyle({opacity: o.id===t.id?1:.16,
-                                 weight: o.id===t.id?5:2.4});
+          var on = o.id === t.id;
+          layers[o.id].setStyle({opacity: on?1:.18, weight: on?7:2.5});
+          casings[o.id].setStyle({opacity: on?.95:0, weight: on?11:0});
+          if (on) layers[o.id].bringToFront();
         });
         map.fitBounds(layers[t.id].getBounds().pad(0.12));
         [].forEach.call(pick.children, function(x){ x.classList.remove('on'); });
@@ -918,6 +942,25 @@ window.__TRACKS = [{"id":"1","label":"1 · Тайбэй → Илань","color":
 
 <button class="themetoggle" id="themetoggle">тема</button>
 <script>
+// Шаблон вставляет текст этапа через textContent, поэтому разметка в нём
+// отображалась буквально. Перерисовываем абзацы, разбивая текст на параграфы.
+(function(){
+  if (typeof STAGES === 'undefined') return;
+  var cards = document.querySelectorAll('#stages .stage');
+  STAGES.forEach(function(s, i){
+    var card = cards[i]; if (!card || !s.text) return;
+    var p = card.querySelector(':scope > p'); if (!p) return;
+    var parts = s.text.split(/<br>\s*<br>/);
+    var frag = document.createDocumentFragment();
+    parts.forEach(function(chunk){
+      var el = document.createElement('p');
+      el.innerHTML = chunk.trim();
+      frag.appendChild(el);
+    });
+    p.replaceWith(frag);
+  });
+})();
+
 (function(){
   var root = document.documentElement, key='roadbook-theme';
   var saved = null;
