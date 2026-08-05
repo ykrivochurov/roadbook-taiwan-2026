@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Велосипедный роудбук по Тайваню: кольцо из Тайбэя на 1100 км, 17–31 октября 2026. Перевал Сыюань, Улин 3275 м, ущелье Тароко, тихоокеанское побережье. Статус закрытых дорог, режим пропусков на 台8, протокол тайфунной безопасности.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128692;</text></svg>">
+<title>Тайвань · роудбук · 17–31 октября 2026</title>
+</head>
+<body>
+
+
+<style>
+:root{
+  --paper:#EFF1EC; --paper-2:#E5E9E2; --card:#F7F8F5;
+  --ink:#111917; --ink-2:#3B4A46; --ink-3:#6D7C77;
+  --jade:#0F7A63; --jade-soft:#D8E7E1;
+  --amber:#B26A12; --amber-soft:#F0E3CE;
+  --verm:#A93728; --verm-soft:#F1DCD8;
+  --sage:#8CA294; --line:#CFD7CE;
+  --shadow:0 1px 2px rgba(17,25,23,.06), 0 8px 24px -12px rgba(17,25,23,.18);
+  --display:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0B1211; --paper-2:#101917; --card:#121D1A;
+    --ink:#E3EAE5; --ink-2:#AAB9B3; --ink-3:#7E8E88;
+    --jade:#46C1A3; --jade-soft:#123028;
+    --amber:#DCA153; --amber-soft:#2C2317;
+    --verm:#E0715D; --verm-soft:#301A16;
+    --sage:#5D7166; --line:#22302C;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1211; --paper-2:#101917; --card:#121D1A;
+  --ink:#E3EAE5; --ink-2:#AAB9B3; --ink-3:#7E8E88;
+  --jade:#46C1A3; --jade-soft:#123028;
+  --amber:#DCA153; --amber-soft:#2C2317;
+  --verm:#E0715D; --verm-soft:#301A16;
+  --sage:#5D7166; --line:#22302C;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+}
+:root[data-theme="light"]{
+  --paper:#EFF1EC; --paper-2:#E5E9E2; --card:#F7F8F5;
+  --ink:#111917; --ink-2:#3B4A46; --ink-3:#6D7C77;
+  --jade:#0F7A63; --jade-soft:#D8E7E1;
+  --amber:#B26A12; --amber-soft:#F0E3CE;
+  --verm:#A93728; --verm-soft:#F1DCD8;
+  --sage:#8CA294; --line:#CFD7CE;
+  --shadow:0 1px 2px rgba(17,25,23,.06), 0 8px 24px -12px rgba(17,25,23,.18);
+}
+
+*{box-sizing:border-box}
+html{overscroll-behavior-x:none}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overscroll-behavior-x:none;max-width:100%;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+
+.mast{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--jade);margin:0 0 18px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,6.2vw,64px);line-height:1.02;
+  letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--jade)}
+.standfirst{font-size:clamp(16px,2vw,19px);color:var(--ink-2);max-width:62ch;margin:0}
+
+.keyfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:36px;border-radius:2px;overflow:hidden}
+.keyfig div{background:var(--card);padding:16px 18px}
+.keyfig dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 6px}
+.keyfig dd{margin:0;font-family:var(--mono);font-size:23px;font-weight:600;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.keyfig dd span{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+
+section{padding-top:56px}
+h2{font-family:var(--display);font-size:clamp(24px,3.4vw,33px);font-weight:600;letter-spacing:-.015em;
+  margin:0 0 8px;text-wrap:balance}
+h3{font-family:var(--body);font-size:16px;font-weight:650;margin:28px 0 8px;letter-spacing:-.005em}
+.lede{color:var(--ink-2);max-width:66ch;margin:0 0 24px}
+p{max-width:68ch}
+a{color:var(--jade);text-decoration:none;border-bottom:1px solid color-mix(in oklab,var(--jade) 35%,transparent)}
+a:hover{border-bottom-color:var(--jade)}
+a:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:2px}
+
+.route{display:grid;grid-template-columns:1fr;gap:32px;margin-top:28px}
+@media(min-width:940px){
+  .route{grid-template-columns:300px 1fr;gap:44px;align-items:start}
+  .mapcol{position:sticky;top:24px}
+}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px;box-shadow:var(--shadow)}
+.mapcard svg{display:block;width:100%;height:auto}
+.maplegend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.maplegend i{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:6px}
+
+.stage{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:22px 24px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.stage.rest{background:transparent;border-style:dashed;box-shadow:none}
+.stage.transfer{background:transparent;border-style:dashed;box-shadow:none;border-color:var(--amber)}
+.stage-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--paper);
+  background:var(--jade);border-radius:2px;padding:4px 7px;flex:none}
+.stage.rest .num{background:transparent;color:var(--sage);border:1px solid var(--sage)}
+.stage.transfer .num{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+.stage-title{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0;flex:1 1 230px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 7px;border-radius:2px;white-space:nowrap}
+.tag.queen{background:var(--verm-soft);color:var(--verm)}
+.tag.flat{background:var(--jade-soft);color:var(--jade)}
+
+.metrics{display:flex;flex-wrap:wrap;gap:0;margin:16px 0 6px;border-top:1px solid var(--line)}
+.metrics div{padding:11px 22px 11px 0;margin-right:22px;border-right:1px solid var(--line);flex:none}
+.metrics div:last-child{border-right:0;margin-right:0}
+.metrics dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin:0 0 3px}
+.metrics dd{margin:0;font-family:var(--mono);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.metrics dd span{font-size:11px;font-weight:400;color:var(--ink-3)}
+
+.profile{margin:10px 0 4px}
+.profile svg{display:block;width:100%;height:auto}
+.profile-ax{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.06em;margin-top:4px;
+  font-variant-numeric:tabular-nums}
+.grades{display:flex;gap:12px;flex-wrap:wrap}
+.grades span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.grades i{width:13px;height:4px;border-radius:1px;flex:none}
+
+/* фотогалерея этапа */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:16px}
+.shot{position:relative;margin:0;padding:0;border:0;background:var(--paper-2);cursor:zoom-in;
+  border-radius:2px;overflow:hidden;line-height:0;align-self:start}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.shot:hover img{transform:scale(1.045)}
+.shot:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:16px 8px 6px;
+  font-family:var(--mono);font-size:9.5px;line-height:1.35;letter-spacing:.04em;color:#fff;
+  text-align:left;background:linear-gradient(to top,rgba(8,14,12,.82),rgba(8,14,12,0))}
+.shots-none{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  color:var(--ink-3);border-top:1px dotted var(--line);padding-top:10px}
+
+/* лайтбокс */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(8,14,12,.93);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:28px;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.lb[data-open="1"]{opacity:1;pointer-events:auto}
+.lb img{max-width:min(1200px,94vw);max-height:78vh;object-fit:contain;border-radius:2px}
+.lb figcaption{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:#D8E0DA;
+  text-align:center;max-width:70ch;line-height:1.6}
+.lb figcaption a{color:#8FD9C3;border-bottom-color:rgba(143,217,195,.4)}
+.lb-close{position:absolute;top:16px;right:18px;background:none;border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:7px 11px;
+  border-radius:2px;cursor:pointer}
+.lb-close:hover{border-color:#fff}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;
+  font-size:34px;line-height:1;padding:12px 18px;cursor:pointer;opacity:.65}
+.lb-nav:hover{opacity:1}
+.lb-prev{left:6px} .lb-next{right:6px}
+.stage p{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+.road{font-family:var(--mono);font-size:11.5px;background:var(--paper-2);color:var(--ink-2);
+  padding:1px 5px;border-radius:2px;white-space:nowrap}
+.sleep{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);
+  margin-top:12px;padding-top:10px;border-top:1px dotted var(--line)}
+.sleep b{color:var(--ink-2);font-weight:600}
+
+.call{border-left:3px solid var(--amber);background:var(--amber-soft);padding:16px 20px;
+  border-radius:0 3px 3px 0;margin:24px 0}
+.call.stop{border-left-color:var(--verm);background:var(--verm-soft)}
+.call h4{margin:0 0 6px;font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.call.stop h4{color:var(--verm)}
+.call p{margin:0;font-size:14.5px;color:var(--ink-2);max-width:66ch}
+.call p + p{margin-top:8px}
+
+.tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:580px;font-size:14px}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+  text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--ink);font-weight:600}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:2px 6px;border-radius:2px;white-space:nowrap}
+.status.ok{background:var(--jade-soft);color:var(--jade)}
+.status.warn{background:var(--amber-soft);color:var(--amber)}
+.status.no{background:var(--verm-soft);color:var(--verm)}
+
+ul{padding-left:20px;max-width:68ch;color:var(--ink-2)}
+li{margin-bottom:7px}
+li strong{color:var(--ink)}
+.foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.05em;line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">Роудбук · кольцо из Тайбэя · 17–31 октября 2026</p>
+  <h1>Тайвань <em>по часовой</em></h1>
+  <p class="standfirst">Замкнутое кольцо на 1100 км: из Тайбэя на восток через Пинлинь, вверх по 台7甲 на перевал Сыюань, через Даюйлин к Улину 3275 м — высшей точке асфальта Восточной Азии, — вниз по ущелью Тароко к Тихому океану, вдоль берега на юг с попутным муссоном, вокруг южной оконечности и обратно на север предгорьями 台3. Ни одного повторного участка, кроме сознательного радиала на Улин.</p>
+  <dl class="keyfig"><div><dt>Всего дней</dt><dd>14</dd></div><div><dt>Ходовых</dt><dd>11</dd></div><div><dt>Днёвок</dt><dd>3</dd></div><div><dt>Дистанция</dt><dd>1100 км</dd></div><div><dt>Набор</dt><dd>7625 м</dd></div><div><dt>Высшая точка</dt><dd>3275 м</dd></div></dl>
+</header>
+
+<section>
+  <h2>Схема и этапы</h2>
+  <p class="lede">Цвет — блок маршрута, пунктир — радиал налегке в день днёвки. Нажмите день, чтобы подсветить трек; нажмите трек, чтобы перейти к карточке этапа. Треки — геометрия велосипедного роутера BRouter, не рисованные от руки.</p>
+  <p class="lede"><strong>Почему набор бывает больше верхней точки.</strong> Верхняя точка — максимальная
+  высота этапа, а набор суммирует все подъёмы, включая те, что идут после промежуточных сбросов.
+  Набор в карточках посчитан прямо из нарисованного профиля, поэтому число и картинка сходятся
+  по определению.</p>
+
+  <div class="route">
+    <div class="mapcol">
+      <div class="mapcard">
+<div id="map" style="height:min(72vh,640px);border-radius:10px;overflow:hidden;
+  border:1px solid var(--line);background:var(--paper-2)"></div>
+<div class="daypick" id="daypick"></div>
+        <div class="maplegend"><span><i style="background:#2E5C8A"></i>подход и 台7甲</span><span><i style="background:#C4553D"></i>Центральный хребет</span><span><i style="background:#8A4E8C"></i>спуск через Тароко</span><span><i style="background:#12807A"></i>тихоокеанский берег 台11</span><span><i style="background:#B07214"></i>южное кольцо 南迴</span><span><i style="background:#5E8C4A"></i>возврат по 台3</span><span><i style="background:#6D7C77"></i>радиал на Улин</span></div>
+      </div>
+    </div>
+    <div class="stagecol" id="stages"></div>
+  </div>
+</section>
+
+
+<section>
+  <h2>Протокол опасностей</h2>
+
+  <div class="call stop">
+    <p><strong>Объявлено морское предупреждение о тайфуне (海上颱風警報) — ни метра вверх
+    и ни метра на 台11.</strong> Перевал и берег никуда не денутся. Окно денется.</p>
+  </div>
+
+  <h3>Как работают предупреждения</h3>
+  <p>Центральное метеоуправление (中央氣象署, CWA) выпускает тайфунные предупреждения
+  в два этапа. <strong>Морское</strong> (海上颱風警報) — когда шторм входит в прибрежные воды,
+  примерно за сутки до суши. <strong>Наземное</strong> (陸上颱風警報) — когда ветер дойдёт
+  до берега, это примерно за восемнадцать часов. Морское предупреждение — сигнал спускаться
+  вниз и к железной дороге, а не повод «успеть проскочить». Отдельно существует режим
+  <strong>停班停課</strong> — официальная отмена работы и учёбы по уездам; объявляется вечером
+  накануне и означает, что транспорт тоже встанет.</p>
+  <p>Приложение с погодой покажет осадки, но не скажет, что горную дорогу закроют
+  превентивно. Смотреть надо cwa.gov.tw, а не прогноз.</p>
+
+  <h3>Октябрь — это не «после сезона»</h3>
+  <p>На октябрь приходится один-два тайфуна в среднем: слабее августовских, но вполне
+  способные закрыть горные дороги. Реалистичный масштаб для двух недель в хвосте сезона —
+  примерно один шанс из трёх зацепить предупреждение и заметно меньший попасть под прямой
+  удар. Событие длится один-три дня. Это управляемый риск при наличии буфера
+  и неуправляемый без него.</p>
+  <p>Вторая особенность именно этих дат — <strong>северо-восточный муссон</strong>. Он
+  включается как раз в октябре и дальше держится до весны. Это не опасность, а режим:
+  северо-восток острова (Илань, Тайбэй) становится мокрым, юго-запад остаётся сухим.</p>
+
+  <h3>Почему горы хуже берега</h3>
+  <p>Инстинкт при шторме на побережье — уйти вглубь суши. На Тайване это худшее решение.
+  Влажный воздух упирается в Центральный хребет, выжимается вверх, и осадки на наветренном
+  склоне вырастают в разы. Дальше работает накопительный эффект: землетрясение 3 апреля
+  2024 года разрыхлило склоны над 台8, и каждый следующий ливень сносит на дорогу то,
+  что держалось. Именно поэтому за два года число повреждённых участков выросло
+  с тринадцати до двадцати восьми.</p>
+  <p>Разница по последствиям простая: на равнине шторм стоит два дня в отеле, в горах —
+  можно оказаться запертым между двумя оползнями на дороге, которую откроют через месяц.</p>
+
+  <h3>Почему порядок этапов именно такой</h3>
+  <ul>
+    <li><strong>Этап 1 идёт вдоль железной дороги</strong> — линия Илань дублирует 台9
+      почти целиком. Это день на втягивание с работающим путём отхода.</li>
+    <li><strong>Горный блок (2–4) стоит рано, а не в конце.</strong> Это сознательное
+      отступление от общего правила «автономное — в конец». Причина в воротах: режим
+      пропусков на 台8 меняется ежемесячно, и если участок закроют совсем, перестраивать
+      маршрут надо, пока впереди есть дни, а не в последний день.</li>
+    <li><strong>Днёвка в Хуаляне (после этапа 4) — точка принятия решений.</strong>
+      К ней виден прогноз на неделю по восточному побережью, и решение «не выезжать
+      на 台11» принимается в городе с вокзалом, а не на середине берега.</li>
+    <li><strong>Хвост поездки (8–11) — низкий рельеф вдоль железной дороги.</strong>
+      Если график поехал, режется именно он.</li>
+  </ul>
+
+  <h3>Где путей отхода нет</h3>
+  <p>Два отрезка, на которых «сняться за час» не работает:</p>
+  <ul>
+    <li><strong>台11, Хуалянь — Тайдун (этапы 5–6).</strong> Железная дорога Хуалянь—Тайдун
+      уходит вглубь острова, в Восточную рифтовую долину, и вдоль побережья её нет вовсе.
+      Это классическая ловушка: прибрежная дорога красивее долинной, но не дублируется
+      рельсами. Снимаетесь только автобусом и только до узловых посёлков.</li>
+    <li><strong>台8 и 台7甲 выше Наньшаня (этапы 3–4).</strong> Ни железной дороги,
+      ни регулярного автобуса. Ближайшая станция — Синьчэн, у восточного выхода из ущелья.
+      Наверху вы автономны, и это главная причина не выезжать туда при плохом прогнозе.</li>
+  </ul>
+
+  <h3>Высота и холод</h3>
+  <p>Разница температур, которую легко недооценить: в Хуаляне в конце октября днём
+  <strong>+26…28 °C</strong>, на Улине на 3275 м — <strong>около нуля</strong>, с ветром
+  и возможным первым снегом. Спуск с Улина до Гуаньюаня — это час почти неподвижной работы
+  на встречном потоке воздуха. Куртка, длинные перчатки и что-то на уши обязательны.
+  Внизу это выглядит абсурдом, наверху спасает.</p>
+  <p>Ночёвка в Гуаньюане на 2374 м — не удобство, а акклиматизация перед 3275.</p>
+
+  <h3>Буфер — это не экскурсии</h3>
+  <p>Три днёвки распределены так: одна акклиматизационная (Гуаньюань, с радиалом),
+  одна восстановительная (Хуалянь), одна резервная (Тайдун). <strong>Резервная — это
+  запас на срыв погоды, а не день осмотра достопримечательностей.</strong> Потратите
+  его на экскурсии — вторая половина поездки пойдёт без страховки. Съел шторм два дня —
+  жертвуете отдыхом, а не маршрутом.</p>
+  <p>Отдельно: <strong>этапы 8–11 идут четыре дня подряд без днёвки.</strong> Это осознанный
+  компромисс — они плоские и дублируются железной дорогой. Именно здесь режется первый
+  этап, если буфер уже потрачен.</p>
+</section>
+
+<section>
+  <h2>Что закрыто и почему этого нет в маршруте</h2>
+
+  <p>Тайвань — страна, где готовые GPX врут особенно часто: землетрясение 1999 года
+  и землетрясение 3 апреля 2024 года закрыли участки, которые до сих пор нарисованы
+  на картах и лежат в чужих треках. Ниже — что проверено и что из этого следует.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Участок</th><th>Статус</th><th>Что произошло и что это значит</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><span class="road">台8</span> Дэцзи — Гуаньу<br>(западный Центральный поперечный)</td>
+      <td><span class="status no">закрыт бессрочно</span></td>
+      <td>Разрушен землетрясением 921 (1999) и не восстановлен за двадцать шесть лет.
+      Открыт только для местных по разрешениям в отдельные часы. <strong>Именно этот участок
+      делает невозможным классическое «пересечь остров по 台8 насквозь»</strong> — и именно
+      он до сих пор есть в старых треках. В маршруте его нет; на запад из Даюйлина
+      мы не едем вовсе.</td>
+    </tr>
+    <tr>
+      <td><span class="road">台8</span> Даюйлин — Тароко<br>(восточный, через ущелье)</td>
+      <td><span class="status warn">по расписанию пропусков</span></td>
+      <td>После землетрясения 03.04.2024 повреждено 28 участков; на начало 2026 восстановлено
+      23, пять в работе, включая четыре тоннеля со сроком до июля 2028. Проезд по окнам:
+      Гуаньюань—Тяньсян 06:30–16:30, Тяньсян—Тароко — <strong>пять пропусков в сутки,
+      три из них по пять минут</strong>. Ночью шлагбаум. Велосипедам проезд разрешён
+      на общих основаниях. <strong>Расписание пересматривается каждый месяц</strong> —
+      октябрьское появится в конце сентября.</td>
+    </tr>
+    <tr>
+      <td>Тропы Тароко: Шакадан,<br>Чжуйлу, Яньцзыкоу</td>
+      <td><span class="status no">закрыты</span></td>
+      <td>Пешеходная часть парка восстанавливается медленнее дороги; часть троп не откроется
+      в прежнем виде никогда. На велосипедный маршрут не влияет, но если планировали
+      «днёвку с треккингом в Тароко» — не планируйте.</td>
+    </tr>
+    <tr>
+      <td><span class="road">台9</span> Сухуа-гайшань<br>(новые тоннели Су-ао — Хуалянь)</td>
+      <td><span class="status no">велосипедам запрещено</span></td>
+      <td>Новое шоссе, открытое в 2020 году, закрыто для велосипедов и мопедов; штраф
+      300–600 NT$. Остаётся старая дорога 台9丁 — узкая полка над обрывом. <strong>Это главная
+      причина, по которой маршрут уходит в горы через Сыюань, а не идёт вдоль берега:</strong>
+      мы меняем самый опасный участок Тайваня на лучший перевал острова, ничего не теряя
+      в километрах.</td>
+    </tr>
+    <tr>
+      <td><span class="road">台20</span> Южный поперечный<br>(Мэйшанькоу — Якоу)</td>
+      <td><span class="status warn">пт–пн, 07:00–14:00</span></td>
+      <td>Открыт условно: со вторника по четверг закрыт полностью, в остальные дни проезд
+      с 7:00 до 14:00 и покинуть участок до 17:00. В отдельные периоды <strong>вводился
+      прямой запрет для мотоциклов и велосипедов</strong>. Планировать поездку на дорогу
+      с таким режимом нельзя — в маршруте её нет.</td>
+    </tr>
+    <tr>
+      <td><span class="road">台7甲</span> Илань — Лишань<br>(35,9 км и 44,3 км)</td>
+      <td><span class="status ok">открыт, реверс на ремонтах</span></td>
+      <td>Два ремонтных поста с пропуском по десять минут в час, 08:00–17:00.
+      <strong>В выходные работы не ведутся</strong> — поэтому этап 2 поставлен
+      на воскресенье. Зимой бывают локальные обвалы (январь 2026, 35,9 км), устраняются
+      за сутки-двое.</td>
+    </tr>
+    <tr>
+      <td>Автострада №5,<br>тоннель Сюэшань</td>
+      <td><span class="status no">велосипедам запрещено</span></td>
+      <td>12,9 км под хребтом, движение только автомобильное. Единственный путь
+      Тайбэй — Илань на велосипеде — старое шоссе 台9 через Пинлинь, по которому
+      и идёт этап 1. Побочный эффект приятный: с открытием тоннеля старая дорога опустела.</td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Честно про трафик</h2>
+
+  <p>Райдер просил избегать загруженных дорог, и это требование проверялось измерением,
+  а не на глаз. Результат надо объяснить, потому что цифра выглядит плохо:
+  <strong>аудит по данным OpenStreetMap показал 40% маршрута по дорогам класса
+  <code>primary</code> и выше</strong> при пороге вмешательства в 15%.</p>
+
+  <p>Прежде чем принимать эту цифру, была проверена главная гипотеза — что дело
+  в разметке, а не в трафике. На Тайване <strong>в <code>primary</code> попадает любое
+  省道 (провинциальное шоссе)</strong>, от четырёхполосной городской артерии до
+  однополосного серпантина на перевале. Проверка: маршрут был переложен профилем
+  <code>safety</code>, который избегает магистралей намеренно.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Этап</th><th>trekking</th><th>safety</th><th>Вывод</th></tr></thead>
+    <tbody>
+      <tr><td>2 · Илань → Наньшань</td><td>76,4 км</td><td>77,4 км</td>
+          <td>та же дорога — альтернативы нет</td></tr>
+      <tr><td>6 · Чанбинь → Тайдун</td><td>80,8 км</td><td>80,8 км</td>
+          <td>та же дорога — альтернативы нет</td></tr>
+      <tr><td>7 · Тайдун → Фанляо</td><td>120,0 км</td><td>120,8 км</td>
+          <td>та же дорога — альтернативы нет</td></tr>
+      <tr><td>4 · Гуаньюань → Хуалянь</td><td>92,6 км</td><td>95,6 км</td>
+          <td>объезд +3%, метрику <em>ухудшил</em></td></tr>
+      <tr><td>11 · Мяоли → Тайбэй</td><td>125,5 км</td><td>132,3 км</td>
+          <td>объезд +5%, метрику <em>ухудшил</em></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Вывод однозначный: на трёх этапах из пяти смена профиля даёт <strong>ту же самую
+  дорогу</strong>, а там, где объезд есть, он не улучшает долю магистралей. Значит,
+  альтернативной дорожной сети в этих коридорах не существует, и менять надо было бы
+  маршрут, а не настройки роутера.</p>
+
+  <p><strong>Что при этом было реально исправлено.</strong> Возврат на север идёт
+  не по побережью, а по <span class="road">台3</span> — «внутреннему горному шоссе»
+  в предгорьях. Западное побережье с 台1 и 台17 — сплошная агломерация с плотным
+  грузовым трафиком; 台3 идёт на двадцать-тридцать километров восточнее при тех же
+  расстояниях. Разница видна в том же аудите: на этапах 8–10 доля магистралей
+  <strong>14%, 29% и 23%</strong> против 50–63% на безальтернативных участках.
+  Это и есть та часть требования, которую удалось выполнить.</p>
+
+  <p><strong>Что осталось и почему.</strong> Три источника остатка, каждый со своей
+  причиной:</p>
+  <ul>
+    <li><strong>Этап 7, <span class="road">台9 南迴</span> — 63%.</strong> Единственная
+    дорога между востоком и западом по югу острова, с реальным грузовым движением.
+    Здесь предупреждение честное и неустранимое: выезжать рано, перевал проходить
+    до полудня.</li>
+    <li><strong>Этапы 1 и 11, подходы к Тайбэю — 40%.</strong> Въезд и выезд из
+    шестимиллионной агломерации; 15–20% магистралей на выезде из крупного города
+    структурно неизбежны.</li>
+    <li><strong>Этап 4, ущелье Тароко — 71%.</strong> Формально это худшая цифра
+    маршрута и одновременно самый пустой асфальт на нём: дорога внутри нацпарка
+    с пятью пропусками в сутки и ночным шлагбаумом. Показательный пример того,
+    насколько тег <code>primary</code> здесь не значит «трафик».</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Откуда взяты цифры набора</h2>
+
+  <div class="call">
+    <p><strong>Высотам роутера в ущелье Тароко доверять нельзя, и это измерено.</strong>
+    BRouter на горном коридоре завышает набор в <strong>2,6 раза</strong>.</p>
+  </div>
+
+  <p>Это не предположение, а результат сверки с эталоном. Маршрут гонки
+  <strong>Taiwan KOM Challenge</strong> (Цисиньтань — Улин) официально имеет 105 км
+  и около 3275 м набора: подъём почти монотонный, поэтому набор совпадает с перепадом.
+  BRouter на той же нитке выдал <strong>101 км и 8553 м</strong>. Дистанция сошлась
+  с точностью до 4% — значит, геометрия верна и роутер действительно ведёт по 台8.
+  Врут именно высоты.</p>
+
+  <p>Причина видна в исходных данных: в каньоне профиль пилит 399 → 620 → 643 → 481 → 552
+  на участке, который непрерывно спускается. Ущелье Тароко — узкая щель глубиной около
+  километра, и спутниковая модель рельефа местами снимает высоту <strong>кромки обрыва
+  вместо дороги</strong>, особенно там, где дорога идёт в тоннелях и под навесами.</p>
+
+  <p>Что сделано: дистанции и геометрия взяты у роутера как есть, а набор на горных этапах
+  привязан к измеренному эталону KOM (перепад плюс поправка на контруклоны), после чего
+  профиль пересчитан из точек — так, что число и график не могут разойтись, потому что
+  число вычислено из графика. На равнинных и прибрежных этапах, где модель рельефа
+  работает нормально, взяты значения роутера со сглаживанием 2 км.</p>
+
+  <p><strong>Практическое следствие для вас:</strong> если будете перестраивать этапы
+  в Komoot, Strava или RideWithGPS, ждите на участках Тароко и Хэхуаньшань цифр набора
+  вдвое-втрое выше реальных. Это артефакт рельефной модели, а не ошибка планирования.</p>
+</section>
+
+<section>
+  <h2>Инструменты</h2>
+
+  <h3>Статус дорог и погода — проверять перед выездом</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Что</th><th>Где</th><th>Ловушка</th></tr></thead>
+    <tbody>
+    <tr><td>Реалтайм по всем шоссе, живые камеры</td>
+        <td><a href="https://www.1968services.tw/">1968services.tw</a> (公路局)</td>
+        <td>Официальный источник. Камеры на Сыюане и в Тароко показывают туман и снег
+        раньше любого прогноза.</td></tr>
+    <tr><td>Ежемесячные режимы пропусков на 台8, 台14甲, 台9</td>
+        <td><a href="https://www.taiwan.nps.gov.tw/">taiwan.nps.gov.tw</a> · раздел News</td>
+        <td><strong>Публикуется в конце предыдущего месяца.</strong> Цифры в этом роудбуке —
+        из июньского объявления 2026 и к вашей дате устареют. Октябрьское искать
+        в последних числах сентября.</td></tr>
+    <tr><td>Статус дорог и троп нацпарка Тароко</td>
+        <td><a href="https://www.taroko.gov.tw/">taroko.gov.tw</a></td>
+        <td>Дорога и тропы живут по разным расписаниям — открытая дорога не означает
+        открытых троп.</td></tr>
+    <tr><td>Тайфуны и предупреждения</td>
+        <td><a href="https://www.cwa.gov.tw/">cwa.gov.tw</a> (中央氣象署)</td>
+        <td>Нужны именно предупреждения (海上/陸上颱風警報), а не прогноз осадков.</td></tr>
+    <tr><td>Отмена работы и учёбы по уездам</td>
+        <td><a href="https://www.dgpa.gov.tw/typhoon/">dgpa.gov.tw/typhoon</a></td>
+        <td>Объявляется вечером накануне. 停班停課 = встанет и транспорт.</td></tr>
+    <tr><td>Телефон дорожной службы по 台7甲</td>
+        <td>03-9962683</td>
+        <td>Работает по-китайски.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Велосипед в поезде — ваш аварийный выход</h3>
+  <p>Тайваньская железная дорога (臺鐵) берёт велосипед двумя способами, и разница
+  принципиальная.</p>
+  <ul>
+    <li><strong>В чехле, как багаж</strong> — на любой поезд. Габарит: длина до 150 см,
+    сумма трёх измерений до 220 см. Чехол обязателен именно велосипедный: полиэтилен
+    и тканевый мешок не принимаются.</li>
+    <li><strong>Собранным, без чехла</strong> — только на специальные рейсы 兩鐵列車,
+    с квотой мест. Наличие мест проверяется на сайте 臺鐵 заранее («Search for Bicycle
+    Seat Availability»). Это удобнее, но требует планирования.</li>
+  </ul>
+  <p><strong>Где рельсы рядом, а где нет:</strong> линия Илань дублирует этап 1;
+  линия Хуалянь—Тайдун идёт <em>долиной</em> и этапы 5–6 по побережью не дублирует;
+  западная магистраль дублирует этапы 8–11 целиком. Отсюда и разметка путей отхода
+  в протоколе опасностей.</p>
+
+  <h3>Что бронировать заранее и в каком порядке</h3>
+  <ol>
+    <li><strong>Гуаньюань, две ночи (этап 3 и днёвка).</strong> Одно民蘇 — 勝財興,
+    花蓮縣秀林鄉關原50號. Узкое место номер один: вариантов рядом нет.</li>
+    <li><strong>Наньшань (этап 2).</strong> По OSM ровно один объект. Второе узкое место.</li>
+    <li><strong>Альтернатива Гуаньюаню — зона Хэхуаньшань:</strong> 松雪樓 (3150 м,
+    высочайший отель Тайваня, от 2900 NT$ с ужином и завтраком) и 滑雪山莊 (общий настил,
+    бронируется легче). Оба открывают бронь <strong>ровно за 30 дней в 08:00</strong>
+    и разбираются в тот же день. Заселение до 17:00, освещения на дороге нет.</li>
+    <li><strong>Чанбинь (этап 5).</strong> Небольшой прибрежный посёлок, вариантов немного.</li>
+    <li>Остальное — Илань (14 объектов), Хуалянь (184), Тайдун (53), Фанляо (5,
+    включая велохостел 鐵騎休息棧) — бронируется на месте или за день.</li>
+  </ol>
+  <p class="muted">Наличие жилья проверено по OpenStreetMap и Wikivoyage. Живая
+  доступность номеров на даты не проверялась: у Booking и Airbnb нет открытых API,
+  а обходов защиты этот роудбук не строит. Числа выше отвечают на вопрос «можно ли
+  тут ночевать в принципе», а не «остались ли места».</p>
+
+  <h3>Если надо подогнать дистанцию</h3>
+  <p>Маршрут даёт 1100 км при цели 1000 — запас в плюс. Варианты подгонки:</p>
+  <ul>
+    <li><strong>Убрать один западный этап (9 или 10), проехав его поездом.</strong>
+    Минус ~120 км, плюс целый день. Это же и первый кандидат на вылет при срыве погоды.</li>
+    <li><strong>Добавить Восточную рифтовую долину:</strong> вместо 台11 идти на юг
+    по 台9 через Юйли и Жуйсуй. Долина зеленее и дублируется железной дорогой,
+    но океана не будет.</li>
+    <li><strong>Продлить радиал на Улин до Цинцзина и вернуться</strong> — только
+    для тех, кому мало 3275 м.</li>
+  </ul>
+</section>
+
+
+<p class="foot">1 100 км · 7 625 м набора · 11 ходовых дней · высшая точка 3275 м · ни одного повторного участка.</p>
+
+</div>
+
+<script>
+const STAGES = [{"n": "1", "title": "Тайбэй → Пинлинь → Илань", "km": 77.0, "up": 1000, "top": 475, "road": "台9 北宜", "sleep": "Илань — город, 14 объектов по OSM", "prof": [[0.0, 18], [3.9, 0], [7.7, 22], [11.6, 0], [15.4, 158], [19.2, 201], [23.1, 475], [27.0, 313], [30.8, 383], [34.6, 182], [38.5, 213], [42.4, 157], [46.2, 332], [50.0, 284], [53.9, 467], [57.8, 267], [61.6, 299], [65.5, 41], [69.3, 15], [73.2, 0], [77.0, 13]], "text": "Выезд из Тайбэя своим ходом по старому горному шоссе <span class=\"road\">台9</span> —\n北宜公路. Не путайте его с автострадой №5: та уходит в тоннель Сюэшань длиной почти\nтринадцать километров, где велосипед запрещён категорически. Старая дорога идёт верхом,\nчерез чайные террасы Пинлиня, и с открытием тоннеля почти опустела — трафик ушёл под землю.\nЭто редкий случай, когда новая магистраль сделала старую дорогу лучше для велосипеда.<br><br>\nНабор собирается двумя ступенями: до Пинлиня (36-й км) и дальше на гребень 558 м.\nПосле перевала — двадцать километров спуска в Иланьскую долину. Вода и еда в Пинлине,\nдальше до самой долины ничего нет."}, {"n": "2", "title": "Илань → Датун → Наньшань", "km": 76.5, "up": 1450, "top": 1400, "road": "台7 → 台7甲", "sleep": "Наньшань — ОДИН объект по OSM, бронировать первым", "prof": [[0.0, 11], [3.8, 0], [7.6, 18], [11.4, 17], [15.3, 77], [19.1, 119], [22.9, 222], [26.8, 175], [30.6, 189], [34.4, 213], [38.2, 299], [42.0, 321], [45.9, 404], [49.7, 455], [53.5, 567], [57.4, 630], [61.2, 755], [65.0, 843], [68.8, 992], [72.7, 1165], [76.5, 1400]], "text": "Долина реки Ланьян, шоссе <span class=\"road\">台7</span>, потом развилка на\n<span class=\"road\">台7甲</span> — Иланьскую ветку Центрального поперечного шоссе. Первые\nдвадцать семь километров почти плоские, набор начинается после Датуна и дальше не\nотпускает: 1400 метров за пятьдесят километров.<br><br>\n<strong>Ремонтные работы.</strong> На 35,9 км (участок Мимодэн) и 44,3 км (Сыюань) стоит\nреверсивное управление: пропуск по десять минут в час, с 8:10 до 17:00. Ключевая деталь —\n<strong>в выходные работы не ведутся</strong>. Этап поставлен на воскресенье именно поэтому.\nЕсли сдвинете день, закладывайте до часа ожидания на каждом посту.<br><br>\nНаньшань — деревня атаялов на 1150–1450 м, конец этапа выбран не по удобству, а потому\nчто ночевать дальше негде до самого Лишаня."}, {"n": "3", "title": "Наньшань → Сыюань 1948 → Лишань → Даюйлин → Гуаньюань", "km": 78.5, "up": 2000, "top": 2600, "road": "台7甲 → 台8", "sleep": "Гуаньюань 2374 м — одно民宿 (勝財興). Запасной вариант — Лишань", "prof": [[0.0, 1430], [3.2, 1469], [6.5, 1725], [9.8, 1711], [13.1, 1913], [16.4, 1767], [19.6, 1837], [22.9, 1689], [26.2, 1757], [29.5, 1547], [32.7, 1554], [36.0, 1633], [39.2, 1929], [42.5, 2035], [45.8, 2358], [49.0, 2281], [52.3, 2420], [55.5, 2402], [58.8, 2600], [62.1, 2492], [65.4, 2600], [68.7, 2492], [71.9, 2600], [75.2, 2385], [78.5, 2386]], "text": "Королевский этап. От Наньшаня дорога добирает восемьсот метров до перевала\n<strong>Сыюань 1948 м</strong> — водораздела между Иланем и Тайчжуном и границы бассейнов\nдвух рек. Дальше обманчивый участок: сброс до Хуаньшаня около 1500 м, потом обратный набор\nк Лишаню. Именно эти «лишние» четыреста метров делают этап тяжелее, чем выглядит по\nперепаду высот.<br><br>\nЛишань (1950 м) — яблочно-грушевый посёлок и последняя нормальная точка снабжения.\nОт него <span class=\"road\">台8</span> идёт на восток и добирает ещё шестьсот метров до\n<strong>Даюйлина 2565 м</strong>. Ночёвка в Гуаньюане, четырьмя километрами восточнее и\nна двести метров ниже.<br><br>\n<strong>Важно про 台8 на запад.</strong> От Даюйлина шоссе 8 продолжается и на запад,\nк Дэцзи и Гуаньу — <em>этот участок закрыт с землетрясения 1999 года</em> и не восстановлен.\nОн до сих пор нарисован на картах и лежит в старых треках. Туда не сворачивать.", "tag": "queen"}, {"n": "R", "title": "Днёвка · Гуаньюань + радиал на Улин 3275", "rest": true, "text": "<strong>Формально днёвка, фактически — вершина поездки.</strong> Налегке, без багажа,\nот Гуаньюаня до <strong>Улина 3275 м</strong> — высшей точки асфальтовых дорог Восточной\nАзии. Пятнадцать километров в одну сторону, набор девятьсот, тот же путь обратно.<br><br>\nПочему радиалом, а не этапом: за Улином <span class=\"road\">台14甲</span> уходит на юг\nк Цинцзину и Пули — то есть прочь с кольца. Чтобы спуститься завтра через Тароко,\nнадо вернуться в Даюйлин. Это единственный сознательный повтор в маршруте, и он\nоправдан: двенадцать километров по лучшей горной дороге острова, причём вниз.<br><br>\n<strong>Про холод.</strong> Внизу в Хуаляне двадцать восемь градусов, на Улине в конце\nоктября бывает ноль и ниже, с ветром. Куртка и перчатки обязательны — на равнине это\nвыглядит абсурдом, наверху спасает. Ночёвка в Гуаньюане на 2374 м работает как\nакклиматизация: разница между ночью на 500 и на 2374 метрах на трёх тысячах чувствуется\nотчётливо.<br><br>\n<strong>Ночлег — узкое место.</strong> В Гуаньюане одно民宿 (勝財興, 花蓮縣秀林鄉關原50號).\nВ зоне Хэхуаньшань — 松雪樓 (3150 м, высочайший отель Тайваня, от 2900 NT$ с двумя\nприёмами пищи) и 滑雪山莊 (общий настил, бронируется легче). Оба открывают бронь\n<strong>ровно за 30 дней в 08:00</strong> и разбираются в тот же день. Заселение\nдо 17:00 — уличного освещения там нет."}, {"n": "4", "title": "Гуаньюань → Тяньсян → ущелье Тароко → Хуалянь", "km": 92.7, "up": 300, "top": 2439, "road": "台8", "sleep": "Хуалянь — 184 объекта, проблем нет", "prof": [[0.0, 2378], [3.9, 2326], [7.7, 2439], [11.6, 2153], [15.5, 2031], [19.4, 1823], [23.2, 1780], [27.0, 1480], [30.9, 1345], [34.8, 1026], [38.6, 872], [42.5, 794], [46.4, 881], [50.2, 590], [54.1, 464], [58.0, 345], [61.8, 391], [65.7, 152], [69.5, 77], [73.4, 0], [77.3, 16], [81.2, 0], [85.0, 23], [88.8, 0], [92.7, 17]], "text": "День расплаты за вчерашний набор: 2360 метров вниз. Верхняя точка этапа — на старте,\nа не в середине.<br><br>\n<strong>Это этап с воротами, а не с рекомендациями.</strong> Восточный участок 台8 после\nземлетрясения 3 апреля 2024 года работает по режиму пропусков. По состоянию на июнь 2026:\nГуаньюань–Тяньсян открыт 06:30–16:30, участок Тяньсян–Тароко (167,7–184,5 км) пропускают\n<strong>пять раз в сутки</strong>, и три из пяти окон длятся по пять минут. За пять минут\nшестнадцать километров не проехать. Реально работают только длинные окна: 06:30–08:00,\n12:00–13:00 и 17:00–18:00.<br><br>\nОтсюда весь график дня: выезжать из Гуаньюаня затемно, ущелье Тароко проходить в утреннем\nокне. На спуске шестнадцать километров занимают минут сорок — в полуторачасовое окно\nвы влезаете с запасом, в пятиминутное не влезаете никак.<br><br>\n<strong>Расписание меняется каждый месяц.</strong> Октябрьское появится в конце сентября;\nссылка на официальные объявления — в разделе инструментов. Проверять обязательно: числа\nвыше взяты из июньского и к вашей дате устареют.<br><br>\nСамо ущелье — мраморный каньон с отвесными стенами, ради которого сюда и едут. Часть\nзнаменитых троп (Шакадан, Чжуйлу) закрыта и останется закрытой; дорога — открыта."}, {"n": "R", "title": "Днёвка · Хуалянь", "rest": true, "text": "Восстановление после двух горных дней и спуска. Хуалянь — крупный город: веломастерские,\n184 объекта размещения по OSM, ночной рынок Дундамэнь.<br><br>\nЗдесь же <strong>первая точка принятия решений</strong>. К этому дню виден прогноз на неделю\nвперёд по восточному побережью. Если объявлено морское предупреждение о тайфуне — дальше\nна юг по 台11 не выезжать: там нет железной дороги и снятие с маршрута занимает не час,\nа полдня.<br><br>\nОбслуживание велосипеда лучше делать именно тут: следующий город такого размера — Тайдун,\nчерез два дня."}, {"n": "5", "title": "Хуалянь → Шитипин → Чанбинь", "km": 88.9, "up": 390, "top": 120, "road": "台11", "sleep": "Чанбинь — посёлок на берегу, бронировать заранее", "prof": [[0.0, 12], [4.5, 0], [8.9, 17], [13.4, 0], [17.8, 19], [22.2, 0], [26.7, 57], [31.1, 0], [35.6, 120], [40.0, 0], [44.5, 32], [48.9, 0], [53.3, 20], [57.8, 0], [62.2, 32], [66.7, 0], [71.1, 28], [75.5, 0], [80.0, 16], [84.5, 0], [88.9, 45]], "text": "Смена стихии: горы кончились, начинается океан. Шоссе <span class=\"road\">台11</span>\nидёт по самому берегу Тихого океана — не по долине, а по кромке, с постоянными выходами\nк воде и перекатами через мысы.<br><br>\n<strong>Ветер работает на вас, и это причина ехать именно на юг.</strong> К середине октября\nна Тайване устанавливается северо-восточный муссон. Стандартный совет «объезжать остров\nпротив часовой стрелки» рассчитан на весенний южный ветер; во второй половине октября он\nразворачивается, и движение на юг по восточному побережью даёт попутный ветер вместо\nвстречного. Это не мелочь: на открытом берегу разница доходит до полутора часов за день.<br><br>\n<strong>Путей отхода здесь нет.</strong> Железная дорога Хуалянь–Тайдун уходит вглубь,\nв Восточную рифтовую долину, и вдоль побережья её не будет до самого Тайдуна. Снимаетесь\nтолько автобусом и только до узловых посёлков. Об этом стоит помнить, если портится погода."}, {"n": "6", "title": "Чанбинь → Чэнгун → Тайдун", "km": 81.0, "up": 200, "top": 63, "road": "台11", "sleep": "Тайдун — 53 объекта", "prof": [[0.0, 44], [4.0, 6], [8.1, 15], [12.1, 0], [16.2, 12], [20.2, 0], [24.3, 28], [28.4, 13], [32.4, 45], [36.5, 12], [40.5, 26], [44.5, 21], [48.6, 63], [52.7, 26], [56.7, 36], [60.8, 1], [64.8, 13], [68.8, 0], [72.9, 19], [77.0, 0], [81.0, 19]], "text": "Продолжение океанской дороги. Тропик Рака пересекаете возле Чансиня — там стоит\nмонумент, мимо не проедете. Дальше рыбацкий Чэнгун с утренним аукционом и выход в Тайдун.<br><br>\nПрофиль почти плоский, верхняя точка 89 метров. После двух горных дней это отдых в седле,\nдаже при восьмидесяти километрах. Снабжение регулярное, 7-Eleven в каждом посёлке.<br><br>\nС Тайдуна снова появляется железная дорога — и вместе с ней аварийный выход."}, {"n": "R", "title": "Днёвка · Тайдун", "rest": true, "text": "Резервная днёвка — она же буфер на срыв погоды. Если тайфун или ливень съели день\nраньше, этот день уже потрачен, и дальше маршрут идёт без запаса.<br><br>\n<strong>Проговорите это заранее:</strong> три днёвки — не три дня осмотра\nдостопримечательностей, а один отдых, одна акклиматизация и один резерв. Потратите резерв\nна экскурсии — останетесь без страховки на второй половине.<br><br>\nТайдун: горячие источники Чжибэнь, воздушные шары над долиной Луе, приличные веломастерские.\nОтсюда же идёт паром на Ланьюй и Люйдао, если день выдался лишним."}, {"n": "7", "title": "Тайдун → Дау → Фанляо", "km": 120.2, "up": 700, "top": 383, "road": "台9 南迴", "sleep": "Фанляо — 5 объектов, есть велохостел 鐵騎休息棧", "prof": [[0.0, 16], [3.6, 0], [7.3, 0], [10.9, 22], [14.6, 0], [18.2, 0], [21.9, 56], [25.5, 0], [29.2, 35], [32.8, 119], [36.4, 0], [40.1, 0], [43.7, 18], [47.3, 0], [51.0, 0], [54.6, 14], [58.3, 0], [61.9, 0], [65.6, 13], [69.2, 0], [72.9, 196], [76.5, 383], [80.1, 123], [83.8, 160], [87.4, 143], [91.1, 0], [94.7, 0], [98.4, 16], [102.0, 0], [105.7, 0], [109.3, 14], [112.9, 0], [116.6, 0], [120.2, 7]], "text": "Южное кольцевое шоссе <span class=\"road\">台9 南迴</span> — единственная дорога,\nсоединяющая восток и запад по югу острова. Перевал 468 метров, набор семьсот, но этап\nдлинный: сто двадцать километров.<br><br>\nДорога пересекает южную оконечность Центрального хребта там, где он уже низкий. После\nДау выходите на западное побережье — и климат меняется сразу: подветренная сторона,\nсеверо-восточный муссон сюда не достаёт, дождя заметно меньше.<br><br>\nФанляо — узел: отсюда идёт железная дорога на север вдоль всего западного побережья.\nЕсли поездку надо резать, режется отсюда. В посёлке есть велохостел 鐵騎休息棧, рассчитанный\nименно на объезжающих остров."}, {"n": "8", "title": "Фанляо → Пиндун → Цишань → Юйцзин", "km": 107.8, "up": 230, "top": 97, "road": "台1 → 台3", "sleep": "Юйцзин — небольшой городок на 台3", "prof": [[0.0, 6], [3.6, 0], [7.2, 2], [10.8, 12], [14.4, 0], [18.0, 5], [21.6, 13], [25.2, 0], [28.7, 12], [32.3, 23], [35.9, 4], [39.5, 21], [43.1, 31], [46.7, 12], [50.3, 27], [53.9, 37], [57.5, 17], [61.1, 31], [64.7, 40], [68.3, 35], [71.8, 64], [75.4, 88], [79.0, 65], [82.6, 77], [86.2, 83], [89.8, 66], [93.4, 85], [97.0, 97], [100.6, 64], [104.2, 66], [107.8, 62]], "text": "Начало возвращения на север. Первые километры по <span class=\"road\">台1</span>\nдо Пиндуна, дальше уход на <span class=\"road\">台3</span> — «внутреннее горное шоссе».<br><br>\n<strong>Почему 台3, а не побережье.</strong> Западное побережье Тайваня — сплошная\nгородская агломерация с шоссе 1 и 17, где грузовой трафик плотный весь день. 台3 идёт\nпредгорьями на двадцать-тридцать километров восточнее: те же расстояния, вчетверо меньше\nмашин, холмы вместо промзон. Проверка коридора по OpenStreetMap подтвердила разницу.<br><br>\nЭтап плоский и длинный. Выезжать рано: на юго-западе даже в конце октября днём под\nтридцать градусов.", "tag": "flat"}, {"n": "9", "title": "Юйцзин → Байхэ → Чжунпу → Чжушань", "km": 119.6, "up": 280, "top": 153, "road": "台3", "sleep": "Чжушань — райцентр", "prof": [[0.0, 54], [4.0, 40], [8.0, 56], [12.0, 66], [16.0, 33], [19.9, 30], [23.9, 21], [27.9, 6], [31.9, 21], [35.9, 30], [39.9, 11], [43.9, 22], [47.9, 27], [51.9, 25], [55.8, 53], [59.8, 75], [63.8, 42], [67.8, 39], [71.8, 30], [75.8, 13], [79.7, 26], [83.7, 33], [87.7, 17], [91.7, 31], [95.7, 39], [99.7, 36], [103.7, 63], [107.7, 84], [111.7, 89], [115.6, 124], [119.6, 153]], "text": "Второй день по <span class=\"road\">台3</span>. Дорога идёт вдоль подножия хребта\nчерез Байхэ и Чжунпу, всё время в виду гор справа — вы едете на север, хребет с востока.<br><br>\nПерекаты постоянные, но мелкие: набор двести восемьдесят метров за сто двадцать километров.\nЭто самый монотонный участок поездки, и он же самый первый кандидат на замену поездом,\nесли погода съела буфер. Железная дорога идёт параллельно западнее, станции регулярные.<br><br>\nЧжушань — ворота в чайный район, ночлег есть.", "tag": "flat"}, {"n": "10", "title": "Чжушань → Цаотунь → Дунши → Чжолань → Мяоли", "km": 132.1, "up": 540, "top": 341, "road": "台3", "sleep": "Мяоли — город, вокзал под боком", "prof": [[0.0, 158], [4.0, 110], [8.0, 144], [12.0, 163], [16.0, 88], [20.0, 96], [24.0, 88], [28.0, 40], [32.0, 74], [36.0, 93], [40.0, 32], [44.0, 54], [48.0, 60], [52.0, 45], [56.0, 113], [60.0, 165], [64.0, 152], [68.0, 221], [72.0, 275], [76.0, 237], [80.0, 280], [84.0, 309], [88.0, 270], [92.1, 313], [96.1, 341], [100.1, 266], [104.1, 272], [108.1, 264], [112.1, 178], [116.1, 173], [120.1, 154], [124.1, 73], [128.1, 75], [132.1, 61]], "text": "Самый длинный этап поездки — сто тридцать два километра, но по холмам, а не по\nгорам. 台3 здесь идёт по предгорьям Мяоли: бесконечные бамбуковые склоны, чайные\nплантации, хакка-посёлки.<br><br>\nВерхняя точка 425 метров, набор пятьсот тридцать — по цифрам легко, по ощущению длинно.\nСчитайте время в седле, а не километры: при таком профиле это около семи с половиной часов\nплюс остановки.<br><br>\nМяоли — город со станцией. Отсюда до Тайбэя полтора часа поездом, если что-то пошло не так."}, {"n": "11", "title": "Мяоли → Эмэй → Гуаньси → Даси → Тайбэй", "km": 125.6, "up": 550, "top": 288, "road": "台3 → 台7乙", "sleep": "Тайбэй — финиш кольца", "prof": [[0.0, 53], [3.8, 0], [7.6, 10], [11.4, 22], [15.2, 0], [19.0, 17], [22.8, 47], [26.6, 0], [30.5, 48], [34.3, 81], [38.1, 38], [41.9, 98], [45.7, 140], [49.5, 84], [53.3, 132], [57.1, 161], [60.9, 141], [64.7, 224], [68.5, 288], [72.3, 174], [76.1, 163], [79.9, 134], [83.7, 53], [87.6, 75], [91.4, 78], [95.2, 0], [99.0, 17], [102.8, 20], [106.6, 0], [110.4, 0], [114.2, 6], [118.0, 0], [121.8, 0], [125.6, 27]], "text": "Замыкание кольца. <span class=\"road\">台3</span> через Эмэй и Гуаньси, дальше\nДаси и Санься — и въезд в Тайбэй с юго-запада.<br><br>\n<strong>Кольцо замыкается разными дорогами.</strong> Выезжали на восток по 台9 через\nПинлинь, возвращаетесь с юго-запада по 台3 — ни одного повторного километра за всю поездку,\nкроме сознательного радиала на Улин.<br><br>\nПоследние тридцать километров — плотная застройка долины Даньшуй. Это неизбежно: другого\nвъезда в город с юга нет. Выезжайте рано, чтобы пройти пригороды до вечернего часа пик."}];
+const NS = 'http://www.w3.org/2000/svg';
+function bandFor(g){
+  const a = Math.abs(g);
+  if (a < 4) return '--jade';
+  if (a < 8) return '--amber';
+  return '--verm';
+}
+
+function buildProfile(points){
+  const W = 600, H = 116, PAD_B = 14, PAD_T = 12;
+  const maxKm = points[points.length-1][0];
+  const eles = points.map(p => p[1]);
+  const maxE = Math.max(...eles), minE = Math.min(...eles);
+  const span = Math.max(maxE - minE, 100);
+  const x = km => (km / maxKm) * W;
+  const y = e => PAD_T + (1 - (e - minE) / span) * (H - PAD_T - PAD_B);
+
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `Профиль высот: ${maxKm} км, максимум ${maxE} м`);
+
+  const grid = document.createElementNS(NS, 'path');
+  grid.setAttribute('d', `M0 ${H-PAD_B+0.5} H${W}`);
+  grid.setAttribute('stroke', 'var(--line)');
+  grid.setAttribute('stroke-width', '1');
+  svg.appendChild(grid);
+
+  for (let i = 0; i < points.length - 1; i++){
+    const [k1,e1] = points[i], [k2,e2] = points[i+1];
+    const grade = ((e2 - e1) / ((k2 - k1) * 1000)) * 100;
+    const col = `var(${bandFor(grade)})`;
+    const seg = document.createElementNS(NS, 'path');
+    seg.setAttribute('d',
+      `M${x(k1).toFixed(1)} ${(H-PAD_B).toFixed(1)} L${x(k1).toFixed(1)} ${y(e1).toFixed(1)} ` +
+      `L${x(k2).toFixed(1)} ${y(e2).toFixed(1)} L${x(k2).toFixed(1)} ${(H-PAD_B).toFixed(1)} Z`);
+    seg.setAttribute('fill', col);
+    seg.setAttribute('fill-opacity', '0.26');
+    svg.appendChild(seg);
+
+    const line = document.createElementNS(NS, 'path');
+    line.setAttribute('d', `M${x(k1).toFixed(1)} ${y(e1).toFixed(1)} L${x(k2).toFixed(1)} ${y(e2).toFixed(1)}`);
+    line.setAttribute('stroke', col);
+    line.setAttribute('stroke-width', '2.4');
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+  }
+
+  const iMax = eles.indexOf(maxE);
+  const dot = document.createElementNS(NS, 'circle');
+  dot.setAttribute('cx', x(points[iMax][0]).toFixed(1));
+  dot.setAttribute('cy', y(maxE).toFixed(1));
+  dot.setAttribute('r', '3.2');
+  dot.setAttribute('fill', 'var(--ink)');
+  svg.appendChild(dot);
+
+  const lbl = document.createElementNS(NS, 'text');
+  const anchorEnd = x(points[iMax][0]) > W * 0.72;
+  lbl.setAttribute('x', (x(points[iMax][0]) + (anchorEnd ? -7 : 7)).toFixed(1));
+  lbl.setAttribute('y', (y(maxE) + 4).toFixed(1));
+  lbl.setAttribute('text-anchor', anchorEnd ? 'end' : 'start');
+  lbl.setAttribute('font-family', 'var(--mono)');
+  lbl.setAttribute('font-size', '11');
+  lbl.setAttribute('font-weight', '600');
+  lbl.setAttribute('fill', 'var(--ink)');
+  lbl.textContent = maxE.toLocaleString('ru-RU') + ' м';
+  svg.appendChild(lbl);
+
+  return svg;
+}
+
+const host = document.getElementById('stages');
+const fmt = n => n.toLocaleString('ru-RU');
+
+// ---- лайтбокс ----
+let lbSet = [], lbIdx = 0, lbEl = null;
+function buildLightbox(){
+  lbEl = document.createElement('figure');
+  lbEl.className = 'lb';
+  lbEl.innerHTML =
+    '<button class="lb-close" type="button" aria-label="Закрыть">закрыть ✕</button>' +
+    '<button class="lb-nav lb-prev" type="button" aria-label="Предыдущее фото">‹</button>' +
+    '<button class="lb-nav lb-next" type="button" aria-label="Следующее фото">›</button>' +
+    '<img alt=""><figcaption></figcaption>';
+  document.body.appendChild(lbEl);
+  lbEl.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lbEl.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+  lbEl.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); step(1); });
+  lbEl.addEventListener('click', e => { if (e.target === lbEl) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (!lbEl || lbEl.dataset.open !== '1') return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+}
+function render(){
+  const ph = lbSet[lbIdx];
+  lbEl.querySelector('img').src = ph.full || ph.f;
+  lbEl.querySelector('img').alt = ph.cap;
+  lbEl.querySelector('figcaption').innerHTML =
+    ph.cap + ' · ' + (ph.author || '—') + ' · ' + (ph.lic || '') +
+    (ph.src ? ' · <a href="' + ph.src + '" target="_blank" rel="noopener">Wikimedia Commons</a>' : '');
+  const many = lbSet.length > 1;
+  lbEl.querySelector('.lb-prev').style.display = many ? '' : 'none';
+  lbEl.querySelector('.lb-next').style.display = many ? '' : 'none';
+}
+function step(d){ lbIdx = (lbIdx + d + lbSet.length) % lbSet.length; render(); }
+function openLightbox(set, i){
+  if (!lbEl) buildLightbox();
+  lbSet = set; lbIdx = i; render();
+  lbEl.dataset.open = '1';
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  if (lbEl) lbEl.dataset.open = '0';
+  document.body.style.overflow = '';
+}
+
+STAGES.forEach(s => {
+  const card = document.createElement('article');
+  card.className = 'stage' + (s.rest ? ' rest' : '') + (s.transfer ? ' transfer' : '');
+
+  const head = document.createElement('div');
+  head.className = 'stage-head';
+  head.innerHTML = `<span class="num">${s.n}</span><h3 class="stage-title">${s.title}</h3>` +
+    (s.tag === 'queen' ? '<span class="tag queen">королевский этап</span>' : '') +
+    (s.tag === 'flat'  ? '<span class="tag flat">равнинный перегон</span>' : '');
+  card.appendChild(head);
+
+  if (!s.rest && !s.transfer){
+    const met = document.createElement('dl');
+    met.className = 'metrics';
+    met.innerHTML =
+      `<div><dt>Дистанция</dt><dd>${s.km} <span>км</span></dd></div>` +
+      `<div><dt>Набор</dt><dd>${fmt(s.up)} <span>м</span></dd></div>` +
+      `<div><dt>Верхняя точка</dt><dd>${fmt(s.top)} <span>м</span></dd></div>` +
+      `<div><dt>Дороги</dt><dd style="font-size:14px">${s.road}</dd></div>`;
+    card.appendChild(met);
+
+    const pw = document.createElement('div');
+    pw.className = 'profile';
+    pw.appendChild(buildProfile(s.prof));
+    const ax = document.createElement('div');
+    ax.className = 'profile-ax';
+    ax.innerHTML =
+      `<span>0 км</span>` +
+      `<span class="grades">` +
+        `<span><i style="background:var(--jade)"></i>до 4%</span>` +
+        `<span><i style="background:var(--amber)"></i>4–8%</span>` +
+        `<span><i style="background:var(--verm)"></i>свыше 8%</span>` +
+      `</span>` +
+      `<span>${s.km} км</span>`;
+    pw.appendChild(ax);
+    card.appendChild(pw);
+  }
+
+  const p = document.createElement('p');
+  p.textContent = s.text;
+  card.appendChild(p);
+
+  // фотографии этапа (только в версии на GitHub Pages)
+  if (typeof PHOTOS !== 'undefined' && !s.rest && !s.transfer) {
+    const shots = PHOTOS[s.n] || [];
+    if (shots.length) {
+      const g = document.createElement('div');
+      g.className = 'shots';
+      shots.forEach((ph, i) => {
+        const fig = document.createElement('figure');
+        fig.className = 'shot';
+        fig.tabIndex = 0;
+        fig.setAttribute('role', 'button');
+        fig.setAttribute('aria-label', 'Открыть фото: ' + ph.cap);
+        fig.innerHTML =
+          `<img src="${ph.f}" alt="${ph.cap}" loading="lazy" decoding="async">` +
+          `<figcaption>${ph.cap}</figcaption>`;
+        const open = () => openLightbox(shots, i);
+        fig.addEventListener('click', open);
+        fig.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+        g.appendChild(fig);
+      });
+      card.appendChild(g);
+    } else {
+      const none = document.createElement('div');
+      none.className = 'shots-none';
+      none.textContent = 'Фото этого участка в свободных лицензиях не нашлось';
+      card.appendChild(none);
+    }
+  }
+
+  if (s.sleep){
+    const sl = document.createElement('div');
+    sl.className = 'sleep';
+    sl.innerHTML = `<b>Ночёвка:</b> ${s.sleep}`;
+    card.appendChild(sl);
+  }
+  host.appendChild(card);
+});
+
+</script>
+
+<style>
+:root{
+  --paper:#F1F0EC; --paper-2:#E4E4DE; --card:#FAFAF8;
+  --ink:#15181B; --ink-2:#3C4247; --ink-3:#6F787E;
+  --jade:#0E5C74; --jade-soft:#D6E5EA;
+  --amber:#A0641B; --amber-soft:#F0E4CE;
+  --verm:#AE3B2C; --verm-soft:#F3DDD8;
+  --sage:#93A0A5; --line:#D2D5D1;
+  --display:'Helvetica Neue','Inter','SF Pro Display',system-ui,Arial,sans-serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#14171A; --paper-2:#1C2126; --card:#1A1F23;
+    --ink:#E8EAEA; --ink-2:#B4BCC1; --ink-3:#8A9399;
+    --jade:#4FA8C4; --jade-soft:#17323C;
+    --amber:#D69A4E; --amber-soft:#3A2E1B;
+    --verm:#DE7A68; --verm-soft:#3B211C;
+    --sage:#6B7981; --line:#2C3238;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14171A; --paper-2:#1C2126; --card:#1A1F23;
+  --ink:#E8EAEA; --ink-2:#B4BCC1; --ink-3:#8A9399;
+  --jade:#4FA8C4; --jade-soft:#17323C;
+  --amber:#D69A4E; --amber-soft:#3A2E1B;
+  --verm:#DE7A68; --verm-soft:#3B211C;
+  --sage:#6B7981; --line:#2C3238;
+}
+:root[data-theme="light"]{
+  --paper:#F1F0EC; --paper-2:#E4E4DE; --card:#FAFAF8;
+  --ink:#15181B; --ink-2:#3C4247; --ink-3:#6F787E;
+  --jade:#0E5C74; --jade-soft:#D6E5EA;
+  --amber:#A0641B; --amber-soft:#F0E4CE;
+  --verm:#AE3B2C; --verm-soft:#F3DDD8;
+  --sage:#93A0A5; --line:#D2D5D1;
+}
+h1,h2,h3{letter-spacing:-.015em}
+/* шаблонная колонка в 300px рассчитана на рисованный SVG;
+   настоящей карте с двенадцатью треками нужно больше места */
+@media (min-width:1100px){ .route{grid-template-columns:440px 1fr;gap:40px} }
+@media (min-width:1500px){ .route{grid-template-columns:540px 1fr} }
+html,body{overscroll-behavior-x:none}
+body{overflow-x:clip}
+.leaflet-container{font-family:var(--body);background:var(--paper-2)}
+@media (prefers-color-scheme:dark){.leaflet-tile{filter:grayscale(.3) brightness(.78) contrast(1.05)}}
+:root[data-theme="dark"] .leaflet-tile{filter:grayscale(.3) brightness(.78) contrast(1.05)}
+:root[data-theme="light"] .leaflet-tile{filter:none}
+.daypick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.daypick button{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s}
+.daypick button:hover{border-color:var(--ink-3)}
+.daypick button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.daypick button i{display:inline-block;width:9px;height:9px;border-radius:50%;
+  margin-right:6px;vertical-align:-1px}
+.themetoggle{position:fixed;right:14px;top:14px;z-index:900;font:inherit;font-size:13px;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);cursor:pointer;box-shadow:var(--shadow)}
+@media print{.themetoggle,.daypick{display:none}}
+</style>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+window.__TRACKS = [{"id":"1","label":"1 · Тайбэй → Илань","color":"#2E5C8A","km":77.0,"up":1000,"line":[[25.033,121.56542],[25.03048,121.56539],[25.02955,121.5623],[25.0283,121.56042],[25.02779,121.55653],[25.02474,121.55306],[25.02394,121.5525],[25.02044,121.54841],[25.01883,121.54651],[25.01569,121.54276],[25.01134,121.53765],[25.00877,121.53799],[25.00561,121.53915],[25.00363,121.5388],[25.00046,121.53973],[24.99583,121.54129],[24.99297,121.54131],[24.99119,121.54131],[24.98971,121.54091],[24.98666,121.54083],[24.98378,121.54312],[24.98056,121.54443],[24.97444,121.54836],[24.9684,121.5456],[24.9657,121.54397],[24.96059,121.54014],[24.95781,121.53842],[24.95585,121.53854],[24.95383,121.54024],[24.95309,121.54376],[24.95204,121.54755],[24.95165,121.54976],[24.95366,121.55554],[24.95444,121.56002],[24.95387,121.56234],[24.95329,121.56466],[24.95278,121.56599],[24.95066,121.56866],[24.95016,121.5707],[24.95062,121.57247],[24.95113,121.57425],[24.95164,121.57744],[24.95039,121.58005],[24.94993,121.58413],[24.95132,121.5859],[24.95265,121.58667],[24.95209,121.58842],[24.95316,121.59264],[24.95245,121.59447],[24.95279,121.59692],[24.95473,121.60184],[24.95531,121.60304],[24.95602,121.60424],[24.95577,121.60643],[24.9581,121.60792],[24.95679,121.60919],[24.95809,121.61232],[24.96127,121.61479],[24.95905,121.61328],[24.95942,121.61679],[24.9592,121.61927],[24.9581,121.62128],[24.95785,121.62318],[24.95557,121.62392],[24.95443,121.62576],[24.95351,121.63005],[24.95178,121.63171],[24.95329,121.63474],[24.95414,121.63625],[24.95219,121.63925],[24.95144,121.642],[24.95214,121.64554],[24.94846,121.64866],[24.9448,121.64896],[24.94492,121.65029],[24.94682,121.65104],[24.94704,121.65282],[24.94535,121.65505],[24.94511,121.6576],[24.94625,121.6591],[24.94873,121.65804],[24.94904,121.66047],[24.94979,121.66307],[24.94896,121.66443],[24.94664,121.66498],[24.94515,121.66467],[24.94405,121.66599],[24.9423,121.66619],[24.94355,121.66719],[24.94398,121.66892],[24.94595,121.66887],[24.94682,121.6694],[24.94687,121.67021],[24.94484,121.67067],[24.94414,121.67092],[24.94209,121.67087],[24.94133,121.67335],[24.94144,121.67455],[24.94055,121.67572],[24.93957,121.67628],[24.93787,121.67843],[24.94074,121.68126],[24.94127,121.68245],[24.94121,121.68473],[24.93792,121.6835],[24.93573,121.68515],[24.93479,121.68709],[24.9366,121.69076],[24.93651,121.69335],[24.9348,121.6962],[24.93651,121.70005],[24.93562,121.70439],[24.93524,121.71036],[24.93591,121.7122],[24.9373,121.71107],[24.9369,121.71175],[24.93504,121.71089],[24.93228,121.70932],[24.93219,121.70685],[24.93051,121.70818],[24.92841,121.70843],[24.9261,121.70865],[24.92412,121.70699],[24.92386,121.70604],[24.92194,121.70588],[24.9196,121.70688],[24.91877,121.70836],[24.91779,121.71009],[24.91618,121.71057],[24.91495,121.71221],[24.91164,121.71475],[24.91077,121.71751],[24.9095,121.71817],[24.9091,121.72161],[24.90717,121.72037],[24.90579,121.71908],[24.90505,121.72168],[24.90449,121.72318],[24.90271,121.72],[24.90166,121.72131],[24.89848,121.72327],[24.89787,121.72451],[24.89648,121.72602],[24.89486,121.72766],[24.89406,121.72925],[24.89477,121.73143],[24.89639,121.7315],[24.89596,121.73228],[24.89539,121.73386],[24.89601,121.73637],[24.89426,121.73743],[24.89437,121.73831],[24.896,121.74104],[24.89422,121.74311],[24.89196,121.74315],[24.88945,121.74513],[24.88787,121.74328],[24.88595,121.7445],[24.88497,121.74397],[24.88381,121.74492],[24.8846,121.74608],[24.88399,121.74777],[24.88284,121.74993],[24.8818,121.75063],[24.87924,121.75064],[24.87749,121.74818],[24.87726,121.7507],[24.87787,121.75508],[24.8753,121.75614],[24.87659,121.75821],[24.87683,121.76049],[24.87585,121.76244],[24.8716,121.76353],[24.87131,121.76606],[24.87341,121.76596],[24.87204,121.76698],[24.87031,121.76836],[24.87253,121.76909],[24.87249,121.77228],[24.86965,121.77412],[24.8692,121.77221],[24.86659,121.77384],[24.86527,121.7759],[24.86698,121.77774],[24.86729,121.78112],[24.86647,121.78398],[24.86582,121.7827],[24.86576,121.77912],[24.86346,121.77789],[24.86078,121.779],[24.86123,121.78128],[24.86373,121.7826],[24.86289,121.7866],[24.8633,121.78879],[24.86117,121.78937],[24.85981,121.78958],[24.85758,121.79072],[24.85693,121.79079],[24.85822,121.79256],[24.85818,121.79321],[24.85539,121.79102],[24.85445,121.79041],[24.85678,121.79279],[24.8581,121.79492],[24.85903,121.79428],[24.85866,121.79536],[24.85739,121.79417],[24.85441,121.79262],[24.85113,121.79003],[24.84933,121.79088],[24.8495,121.79217],[24.84844,121.79358],[24.84423,121.7918],[24.84107,121.79011],[24.83756,121.78857],[24.83583,121.78339],[24.83389,121.78032],[24.83094,121.77799],[24.8286,121.77355],[24.82379,121.77052],[24.81976,121.76901],[24.81541,121.76759],[24.80721,121.76631],[24.80239,121.76503],[24.79052,121.76199],[24.78319,121.76066],[24.77225,121.75741],[24.76537,121.75509],[24.76052,121.7524],[24.75469,121.75202],[24.75213,121.7537]]},{"id":"2","label":"2 · Илань → Наньшань","color":"#2E5C8A","km":76.5,"up":1450,"line":[[24.75213,121.7537],[24.74965,121.75396],[24.74717,121.74949],[24.74471,121.74831],[24.74053,121.74625],[24.73841,121.74387],[24.73581,121.74043],[24.72533,121.74129],[24.72331,121.74091],[24.71856,121.73386],[24.71224,121.72418],[24.69871,121.72755],[24.69265,121.70454],[24.68776,121.68246],[24.68635,121.66742],[24.68574,121.65665],[24.68448,121.64866],[24.68114,121.64052],[24.6792,121.63626],[24.67619,121.63405],[24.66965,121.63114],[24.6642,121.62698],[24.66261,121.62263],[24.66134,121.62137],[24.65911,121.62017],[24.65853,121.61654],[24.65468,121.61416],[24.65242,121.61516],[24.65222,121.6172],[24.65135,121.61754],[24.65077,121.61501],[24.64547,121.61318],[24.64308,121.61081],[24.64126,121.61235],[24.63801,121.61403],[24.63222,121.60893],[24.63864,121.60396],[24.63234,121.60881],[24.63156,121.60745],[24.63551,121.60312],[24.63924,121.60021],[24.64428,121.59872],[24.64514,121.59486],[24.6438,121.59131],[24.64111,121.58793],[24.6397,121.58472],[24.64016,121.581],[24.64071,121.5726],[24.64365,121.56515],[24.6431,121.56434],[24.64121,121.56334],[24.64126,121.55958],[24.63921,121.55606],[24.63902,121.55422],[24.63871,121.55343],[24.63638,121.55302],[24.63476,121.55262],[24.63369,121.55099],[24.63353,121.54924],[24.63314,121.54754],[24.63063,121.54677],[24.62819,121.54489],[24.62853,121.54384],[24.62739,121.54164],[24.62586,121.54025],[24.62461,121.53809],[24.6229,121.53708],[24.62161,121.53683],[24.62099,121.5359],[24.61993,121.53517],[24.61892,121.5344],[24.61515,121.5297],[24.61192,121.52856],[24.61018,121.52791],[24.61112,121.52723],[24.61018,121.52555],[24.60905,121.52583],[24.60654,121.52269],[24.60404,121.51962],[24.60311,121.5174],[24.6025,121.51565],[24.60043,121.51462],[24.59838,121.51399],[24.59693,121.51274],[24.59529,121.51052],[24.59413,121.50912],[24.59301,121.50813],[24.59137,121.50694],[24.59007,121.50658],[24.58883,121.50589],[24.58834,121.50457],[24.58679,121.50254],[24.58603,121.50065],[24.58456,121.49938],[24.5841,121.49846],[24.58392,121.49802],[24.58329,121.49812],[24.58233,121.49729],[24.58081,121.49604],[24.58052,121.49507],[24.58088,121.49415],[24.5796,121.49396],[24.57734,121.49112],[24.57827,121.48925],[24.57883,121.48465],[24.57741,121.48216],[24.57582,121.48145],[24.575,121.47525],[24.57267,121.47298],[24.57159,121.4727],[24.57044,121.47307],[24.56941,121.47337],[24.5685,121.47353],[24.56709,121.47356],[24.56576,121.47311],[24.56504,121.47433],[24.56349,121.47456],[24.56254,121.47492],[24.56119,121.47557],[24.55898,121.47702],[24.55623,121.47627],[24.55405,121.47331],[24.5543,121.46856],[24.55463,121.46467],[24.55364,121.46292],[24.55225,121.46158],[24.55142,121.46021],[24.55035,121.45784],[24.54876,121.45866],[24.5454,121.45759],[24.54141,121.45622],[24.53963,121.45629],[24.53873,121.45533],[24.53762,121.45407],[24.53589,121.45327],[24.5342,121.45229],[24.53151,121.45173],[24.52999,121.45125],[24.52756,121.45061],[24.52541,121.45014],[24.52432,121.4497],[24.52306,121.44874],[24.52253,121.448],[24.52107,121.4484],[24.52053,121.4477],[24.52037,121.44584],[24.51765,121.4445],[24.51438,121.44139],[24.51232,121.43863],[24.51159,121.43676],[24.51034,121.43731],[24.50836,121.43672],[24.50584,121.43653],[24.50345,121.43621],[24.50065,121.43551],[24.49806,121.43398],[24.49588,121.43162],[24.4937,121.43013],[24.49104,121.42813],[24.48904,121.42608],[24.48644,121.42482],[24.48559,121.42564],[24.48468,121.42447],[24.4821,121.42251],[24.48057,121.42132],[24.47662,121.42],[24.47312,121.41607],[24.47049,121.4133],[24.46808,121.41187],[24.47082,121.41054],[24.47268,121.41053],[24.4719,121.40928],[24.46961,121.40786],[24.46858,121.4062],[24.46684,121.40365],[24.46592,121.40144],[24.46531,121.3993],[24.4644,121.39829],[24.4638,121.39616],[24.46337,121.39595],[24.46319,121.39758],[24.46292,121.39597],[24.46281,121.39656],[24.46256,121.39644],[24.46307,121.39469],[24.4627,121.39439],[24.46296,121.39402],[24.46298,121.39359],[24.4614,121.39456],[24.46035,121.3946],[24.45937,121.39401],[24.45787,121.39431],[24.45742,121.39343],[24.4565,121.39325],[24.45461,121.3923],[24.45231,121.39039],[24.45141,121.39048],[24.45009,121.38977],[24.44924,121.38936],[24.44718,121.38804],[24.44572,121.38627],[24.44484,121.38422],[24.4443,121.3842],[24.44377,121.38558],[24.4426,121.38465],[24.44349,121.38471],[24.44291,121.38407],[24.44223,121.38321],[24.44191,121.38408],[24.44093,121.38303],[24.44055,121.38224],[24.44137,121.3824],[24.43964,121.38084],[24.43537,121.37806],[24.43397,121.37686],[24.43242,121.37666],[24.43193,121.37428],[24.43088,121.37282],[24.43014,121.37212],[24.42964,121.37114],[24.43008,121.36818],[24.42998,121.36327],[24.42868,121.36438],[24.42762,121.3667],[24.42591,121.36621],[24.4246,121.36769],[24.42307,121.36844],[24.42058,121.36699],[24.41925,121.36718],[24.41689,121.36655],[24.41853,121.36636]]},{"id":"3","label":"3 · Наньшань → Гуаньюань","color":"#C4553D","km":78.5,"up":2000,"line":[[24.41853,121.36636],[24.41648,121.36723],[24.415,121.36503],[24.41295,121.36349],[24.4125,121.35975],[24.41222,121.35878],[24.40905,121.35889],[24.40594,121.35669],[24.40561,121.36047],[24.40451,121.36214],[24.40473,121.36399],[24.40261,121.3665],[24.40623,121.36672],[24.40435,121.36736],[24.40179,121.36629],[24.40242,121.36337],[24.39987,121.36187],[24.40205,121.36406],[24.40041,121.36676],[24.40171,121.36903],[24.39978,121.36886],[24.3995,121.3653],[24.39858,121.36427],[24.39858,121.36522],[24.39877,121.36899],[24.39755,121.36554],[24.39459,121.36311],[24.39549,121.36095],[24.39651,121.35791],[24.39363,121.3534],[24.39105,121.35185],[24.38872,121.34705],[24.38477,121.34747],[24.38139,121.34614],[24.37992,121.34229],[24.37796,121.33836],[24.37555,121.33537],[24.37307,121.33698],[24.37204,121.33993],[24.36975,121.34063],[24.36548,121.33687],[24.36286,121.33429],[24.36154,121.33155],[24.35865,121.32717],[24.35618,121.32581],[24.35322,121.32454],[24.34908,121.32548],[24.34903,121.32217],[24.34669,121.32052],[24.34671,121.31783],[24.34289,121.31815],[24.34145,121.31478],[24.33976,121.31299],[24.33866,121.31269],[24.33638,121.31093],[24.33276,121.31131],[24.33109,121.31097],[24.32952,121.31072],[24.32886,121.30842],[24.32685,121.30788],[24.32606,121.30594],[24.32387,121.30303],[24.32317,121.30121],[24.32361,121.29878],[24.32478,121.29792],[24.32543,121.29642],[24.32322,121.29532],[24.32173,121.29659],[24.32097,121.29774],[24.31961,121.29803],[24.31786,121.29755],[24.31581,121.29605],[24.31366,121.29466],[24.31193,121.29241],[24.30936,121.29071],[24.30769,121.28878],[24.30565,121.28671],[24.30574,121.28487],[24.3033,121.28257],[24.30251,121.28033],[24.30199,121.28071],[24.30252,121.28191],[24.30221,121.28218],[24.30015,121.28131],[24.29828,121.28264],[24.29782,121.27954],[24.29571,121.27677],[24.29667,121.27556],[24.29647,121.27473],[24.2943,121.27463],[24.29411,121.27246],[24.29513,121.2707],[24.29732,121.26919],[24.29799,121.26799],[24.29557,121.26713],[24.29397,121.26839],[24.29183,121.26876],[24.28958,121.26814],[24.28827,121.26517],[24.28674,121.26493],[24.28341,121.26669],[24.2803,121.26546],[24.27724,121.26414],[24.27507,121.26228],[24.27179,121.26085],[24.26949,121.25892],[24.26824,121.26175],[24.26542,121.26093],[24.26669,121.26228],[24.26715,121.26357],[24.26514,121.26183],[24.26256,121.26192],[24.25928,121.26188],[24.25667,121.25915],[24.25483,121.25571],[24.25469,121.25692],[24.25583,121.25839],[24.25517,121.2588],[24.25346,121.25658],[24.25176,121.25449],[24.25116,121.252],[24.25142,121.25327],[24.24985,121.25222],[24.25101,121.25071],[24.25107,121.24913],[24.25,121.24955],[24.24764,121.24909],[24.24654,121.24815],[24.245,121.2484],[24.24069,121.24651],[24.23705,121.24463],[24.23597,121.2436],[24.234,121.24244],[24.23263,121.24389],[24.23038,121.24348],[24.22839,121.24226],[24.22612,121.24175],[24.225,121.24123],[24.22254,121.24484],[24.22055,121.24345],[24.22029,121.2408],[24.21858,121.23846],[24.21684,121.23638],[24.21638,121.23388],[24.21356,121.2317],[24.21092,121.23019],[24.20762,121.2313],[24.20384,121.23227],[24.19943,121.23247],[24.19646,121.22877],[24.19242,121.2267],[24.18978,121.22651],[24.18733,121.2263],[24.18455,121.22675],[24.18189,121.22576],[24.1793,121.22626],[24.18082,121.22502],[24.18104,121.22456],[24.17797,121.22619],[24.17512,121.22471],[24.17309,121.22581],[24.17097,121.2268],[24.16875,121.22845],[24.16779,121.23088],[24.16348,121.2368],[24.15613,121.24167],[24.15133,121.24613],[24.1508,121.25506],[24.14761,121.2613],[24.14634,121.26398],[24.14476,121.26557],[24.14368,121.26827],[24.14269,121.27106],[24.1418,121.27158],[24.13956,121.272],[24.13845,121.2717],[24.1383,121.27288],[24.13746,121.27491],[24.13709,121.27696],[24.13658,121.27889],[24.13813,121.2799],[24.13996,121.28056],[24.14194,121.28198],[24.1419,121.28432],[24.14448,121.28472],[24.14704,121.28395],[24.14883,121.28402],[24.15121,121.28406],[24.15356,121.28302],[24.15596,121.28306],[24.15905,121.28367],[24.1608,121.28308],[24.16137,121.2822],[24.16023,121.28378],[24.15813,121.28547],[24.15887,121.28699],[24.16269,121.28777],[24.16473,121.28809],[24.16652,121.28978],[24.16747,121.29075],[24.16917,121.29286],[24.17032,121.29523],[24.17228,121.29794],[24.17365,121.29954],[24.17381,121.29978],[24.17501,121.29839],[24.17762,121.29948],[24.17723,121.2998],[24.17869,121.30178],[24.18016,121.30416],[24.17788,121.30198],[24.17846,121.3039],[24.17831,121.30431],[24.17852,121.30644],[24.18082,121.31006],[24.18058,121.3122],[24.17929,121.31395],[24.17998,121.31564],[24.17945,121.3175],[24.18096,121.31974],[24.18072,121.32277],[24.1819,121.32469],[24.18407,121.32674],[24.18624,121.32651],[24.18727,121.3284],[24.18679,121.33143],[24.1882,121.33371],[24.1879,121.33473],[24.18633,121.33737],[24.18739,121.34007],[24.1873,121.33812]]},{"id":"4","label":"4 · Гуаньюань → Хуалянь","color":"#8A4E8C","km":92.7,"up":300,"line":[[24.1873,121.33812],[24.18737,121.34011],[24.18669,121.33834],[24.18587,121.34113],[24.18195,121.34366],[24.1825,121.34404],[24.18602,121.34354],[24.18803,121.34395],[24.18827,121.34578],[24.18834,121.34759],[24.18729,121.34969],[24.1849,121.35246],[24.18261,121.35466],[24.1805,121.35739],[24.17976,121.35948],[24.17888,121.3613],[24.17955,121.36282],[24.17913,121.36525],[24.17859,121.36662],[24.17948,121.36566],[24.17725,121.37228],[24.17853,121.37453],[24.17688,121.37655],[24.17362,121.37846],[24.17354,121.38065],[24.17574,121.38152],[24.17446,121.38134],[24.17259,121.3801],[24.17423,121.38152],[24.17584,121.38287],[24.17533,121.38419],[24.17635,121.38581],[24.17755,121.388],[24.17911,121.39044],[24.18105,121.39203],[24.1803,121.39405],[24.18015,121.39625],[24.18065,121.39885],[24.18117,121.40118],[24.18047,121.40345],[24.18124,121.40038],[24.18229,121.39771],[24.18177,121.39502],[24.18191,121.39354],[24.18373,121.39239],[24.18287,121.39051],[24.1828,121.38819],[24.18311,121.3862],[24.18583,121.38553],[24.18546,121.38456],[24.1877,121.38405],[24.18889,121.38122],[24.18883,121.38324],[24.18946,121.38523],[24.19097,121.38536],[24.1917,121.3842],[24.19321,121.38407],[24.19301,121.3855],[24.19171,121.3871],[24.19196,121.38976],[24.19321,121.39051],[24.19457,121.39026],[24.19365,121.39218],[24.19357,121.39356],[24.19479,121.39512],[24.19215,121.39492],[24.1913,121.39601],[24.19235,121.39791],[24.19317,121.40014],[24.19416,121.40248],[24.19424,121.40383],[24.19337,121.40542],[24.19466,121.40695],[24.18918,121.40868],[24.18867,121.41142],[24.18687,121.41399],[24.18614,121.41642],[24.18561,121.41929],[24.18483,121.42152],[24.18674,121.42203],[24.18922,121.42058],[24.19162,121.419],[24.1936,121.41718],[24.19476,121.41871],[24.19574,121.42006],[24.1947,121.42288],[24.19591,121.42494],[24.19657,121.42684],[24.19685,121.42853],[24.19688,121.43026],[24.19893,121.43299],[24.2013,121.42923],[24.2011,121.42571],[24.20371,121.42463],[24.20323,121.42209],[24.20529,121.42023],[24.20689,121.41948],[24.20603,121.4195],[24.20511,121.42199],[24.20455,121.42308],[24.20438,121.42516],[24.20279,121.42687],[24.20443,121.42889],[24.20455,121.4288],[24.20371,121.42641],[24.20583,121.42367],[24.20696,121.4233],[24.20763,121.4231],[24.20881,121.42105],[24.21073,121.42115],[24.21032,121.42295],[24.20972,121.42491],[24.20891,121.42843],[24.21164,121.42927],[24.21164,121.4313],[24.20835,121.43084],[24.20629,121.43291],[24.20643,121.43527],[24.20597,121.43705],[24.20495,121.43872],[24.20555,121.44141],[24.20457,121.44488],[24.2041,121.44637],[24.20256,121.44802],[24.20439,121.44983],[24.20665,121.45164],[24.20271,121.45227],[24.20231,121.45468],[24.20339,121.45751],[24.20472,121.46025],[24.20295,121.46113],[24.19932,121.46093],[24.19791,121.46323],[24.19983,121.46545],[24.20092,121.46717],[24.19987,121.46847],[24.19748,121.46929],[24.19883,121.4716],[24.19682,121.47333],[24.1957,121.47454],[24.19559,121.47784],[24.19322,121.47828],[24.19264,121.481],[24.19097,121.48427],[24.19056,121.48573],[24.19365,121.48378],[24.19748,121.48322],[24.19795,121.48488],[24.20169,121.48491],[24.2002,121.48725],[24.2001,121.488],[24.20251,121.4859],[24.20405,121.48641],[24.2073,121.4866],[24.20862,121.48726],[24.20996,121.4864],[24.21095,121.48421],[24.2144,121.48336],[24.21302,121.48423],[24.21062,121.48517],[24.21075,121.48695],[24.20769,121.48901],[24.20421,121.48779],[24.2021,121.48933],[24.19902,121.49201],[24.19502,121.49192],[24.19252,121.4889],[24.18952,121.48996],[24.18651,121.48983],[24.18499,121.49131],[24.18587,121.49365],[24.18249,121.49456],[24.18195,121.49464],[24.1824,121.49694],[24.17854,121.49939],[24.17663,121.50159],[24.17725,121.50324],[24.17785,121.50712],[24.17978,121.50992],[24.17872,121.51191],[24.17678,121.5151],[24.17664,121.52022],[24.17464,121.52187],[24.17417,121.52341],[24.1736,121.52543],[24.17159,121.52659],[24.17144,121.52902],[24.17171,121.53202],[24.1692,121.53971],[24.17085,121.54175],[24.17307,121.54496],[24.17354,121.54886],[24.17138,121.55195],[24.17128,121.55482],[24.17308,121.55636],[24.17114,121.56221],[24.17272,121.56695],[24.17299,121.57122],[24.17191,121.57643],[24.17373,121.57929],[24.17691,121.58476],[24.17612,121.58721],[24.17138,121.58858],[24.17158,121.59206],[24.17185,121.59584],[24.17131,121.60168],[24.16689,121.60277],[24.16412,121.60618],[24.15941,121.61387],[24.15792,121.6167],[24.15605,121.61928],[24.15678,121.62204],[24.15624,121.62181],[24.14549,121.63048],[24.13673,121.63644],[24.13145,121.64402],[24.12539,121.64063],[24.11757,121.63952],[24.11043,121.62743],[24.10422,121.61688],[24.08755,121.61178],[24.07483,121.60875],[24.05744,121.60601],[24.03982,121.60371],[24.02478,121.60845],[24.0163,121.61065],[24.01017,121.60898],[24.00351,121.60085],[23.99974,121.59966],[23.99525,121.59599],[23.9871,121.6015]]},{"id":"5","label":"5 · Хуалянь → Чанбинь","color":"#12807A","km":88.9,"up":390,"line":[[23.9871,121.6015],[23.98357,121.60426],[23.9794,121.60652],[23.97602,121.60604],[23.97364,121.6079],[23.97052,121.61028],[23.96952,121.61162],[23.96822,121.6117],[23.96619,121.61028],[23.96446,121.60898],[23.96318,121.60795],[23.96131,121.60724],[23.95685,121.60565],[23.95382,121.60539],[23.9513,121.60528],[23.94804,121.60589],[23.94586,121.6063],[23.94388,121.60568],[23.94113,121.6046],[23.93738,121.60263],[23.9343,121.60025],[23.92572,121.5948],[23.92265,121.59971],[23.92455,121.60305],[23.92553,121.60555],[23.92356,121.60617],[23.91854,121.60588],[23.91458,121.60433],[23.91186,121.60338],[23.90953,121.60357],[23.90275,121.60369],[23.89921,121.60393],[23.89514,121.60396],[23.89151,121.60347],[23.88298,121.60119],[23.87786,121.60041],[23.87484,121.59937],[23.86311,121.59714],[23.85767,121.59608],[23.85046,121.59402],[23.84399,121.59189],[23.84019,121.58967],[23.83468,121.58719],[23.83137,121.58617],[23.82901,121.58429],[23.82518,121.58353],[23.82053,121.58193],[23.81741,121.58029],[23.80901,121.57261],[23.80036,121.56767],[23.79663,121.56866],[23.79401,121.56732],[23.79369,121.5658],[23.79194,121.56577],[23.79089,121.56552],[23.78995,121.56466],[23.78764,121.56459],[23.78358,121.56187],[23.7792,121.56066],[23.77631,121.55951],[23.77584,121.55783],[23.77448,121.55636],[23.77376,121.55577],[23.77148,121.55712],[23.77018,121.55746],[23.77043,121.55951],[23.77175,121.5602],[23.7719,121.56097],[23.77094,121.56156],[23.77082,121.5627],[23.76959,121.5624],[23.76813,121.56089],[23.76683,121.56048],[23.76507,121.56012],[23.76383,121.55963],[23.76185,121.55931],[23.75991,121.55858],[23.75932,121.55693],[23.7582,121.55571],[23.75704,121.55594],[23.75606,121.55692],[23.75501,121.5583],[23.75401,121.55767],[23.75171,121.55779],[23.74964,121.55657],[23.74706,121.55528],[23.74445,121.55714],[23.74333,121.55918],[23.74244,121.559],[23.74037,121.55886],[23.73916,121.55901],[23.73829,121.55959],[23.73561,121.55944],[23.73467,121.55855],[23.73245,121.55797],[23.73187,121.55819],[23.73354,121.55768],[23.73553,121.55803],[23.73687,121.55715],[23.7381,121.55677],[23.73642,121.55625],[23.73494,121.55677],[23.73342,121.5568],[23.73201,121.55668],[23.72909,121.5576],[23.72829,121.55734],[23.72697,121.55667],[23.7268,121.5553],[23.72602,121.55315],[23.72336,121.55079],[23.72126,121.55085],[23.71988,121.55046],[23.71891,121.54945],[23.71774,121.54712],[23.71679,121.54719],[23.71464,121.54685],[23.71208,121.5473],[23.71104,121.5469],[23.70794,121.54687],[23.70716,121.54633],[23.70477,121.54726],[23.70352,121.54787],[23.70187,121.5488],[23.69899,121.55035],[23.69706,121.55055],[23.69576,121.55087],[23.69372,121.5501],[23.69065,121.54895],[23.68777,121.54751],[23.68477,121.54746],[23.68402,121.54674],[23.68266,121.54637],[23.68053,121.54628],[23.67949,121.5458],[23.67597,121.54492],[23.67009,121.54418],[23.66781,121.54345],[23.66559,121.54327],[23.6617,121.54063],[23.65958,121.54079],[23.65773,121.5411],[23.65604,121.53951],[23.65344,121.53778],[23.65086,121.53576],[23.64903,121.53521],[23.64512,121.53391],[23.64132,121.53317],[23.6363,121.53214],[23.63254,121.53057],[23.62632,121.52947],[23.62129,121.52895],[23.61735,121.5293],[23.61239,121.52881],[23.60583,121.5287],[23.60343,121.52893],[23.60117,121.52709],[23.60054,121.52504],[23.60113,121.52352],[23.60002,121.52194],[23.59872,121.52141],[23.59704,121.52779],[23.5951,121.52825],[23.5908,121.52688],[23.58785,121.52664],[23.5806,121.52437],[23.57448,121.52193],[23.57055,121.5201],[23.5648,121.51722],[23.55885,121.51445],[23.55542,121.51288],[23.5513,121.51032],[23.54744,121.50912],[23.54394,121.50849],[23.53824,121.50684],[23.5346,121.50603],[23.53233,121.50689],[23.53018,121.50442],[23.52743,121.50284],[23.5228,121.50252],[23.52116,121.50243],[23.51936,121.50195],[23.51649,121.50217],[23.51161,121.50318],[23.50852,121.50332],[23.50588,121.50401],[23.50023,121.50443],[23.49597,121.50415],[23.49374,121.50466],[23.49156,121.50592],[23.49005,121.50847],[23.48952,121.51035],[23.48762,121.50882],[23.48381,121.50875],[23.48119,121.50846],[23.47885,121.50776],[23.47751,121.50719],[23.47527,121.50449],[23.47113,121.50147],[23.4703,121.49985],[23.46986,121.49748],[23.4691,121.49343],[23.46889,121.4905],[23.46654,121.48804],[23.46434,121.48915],[23.45889,121.49422],[23.45528,121.49698],[23.4442,121.49586],[23.44036,121.49525],[23.43444,121.49193],[23.42844,121.48974],[23.42273,121.48633],[23.41686,121.48384],[23.41106,121.48243],[23.40232,121.48075],[23.40044,121.47978],[23.39797,121.47844],[23.39204,121.47575],[23.38158,121.47232],[23.37617,121.47093],[23.36618,121.47096],[23.35798,121.46966],[23.35537,121.46919],[23.35069,121.46697],[23.34575,121.46618],[23.34224,121.46568],[23.34032,121.46578],[23.33451,121.46448],[23.33022,121.46278],[23.32531,121.4602],[23.32137,121.45865],[23.31989,121.45969]]},{"id":"6","label":"6 · Чанбинь → Тайдун","color":"#12807A","km":81.0,"up":200,"line":[[23.31989,121.45969],[23.32027,121.45868],[23.31796,121.45841],[23.31509,121.45633],[23.31425,121.45233],[23.31469,121.44976],[23.31371,121.44707],[23.31276,121.44669],[23.3099,121.44622],[23.30744,121.44457],[23.30625,121.44351],[23.30372,121.44128],[23.3003,121.43873],[23.29654,121.43639],[23.29292,121.43457],[23.28992,121.43276],[23.28789,121.43112],[23.28636,121.42952],[23.28453,121.42878],[23.28166,121.42737],[23.27755,121.42623],[23.27607,121.426],[23.27386,121.42623],[23.27173,121.42555],[23.27037,121.42598],[23.26832,121.42548],[23.26582,121.42348],[23.26333,121.42112],[23.25934,121.41964],[23.25466,121.41814],[23.25158,121.41772],[23.25032,121.41823],[23.24804,121.41755],[23.2463,121.41691],[23.24487,121.41648],[23.24072,121.41618],[23.23852,121.41602],[23.23656,121.41481],[23.23461,121.41368],[23.2335,121.41337],[23.22885,121.41433],[23.22621,121.41442],[23.22277,121.41313],[23.22007,121.41201],[23.21692,121.41004],[23.21444,121.40827],[23.21376,121.40742],[23.21306,121.4035],[23.21209,121.40202],[23.20955,121.39992],[23.20854,121.3982],[23.20757,121.39669],[23.20563,121.39594],[23.2019,121.3953],[23.19515,121.39506],[23.19314,121.39595],[23.19174,121.39625],[23.18887,121.39632],[23.18498,121.39703],[23.1805,121.39975],[23.17777,121.4006],[23.17584,121.40028],[23.17381,121.40105],[23.17206,121.40163],[23.17017,121.40245],[23.16798,121.40442],[23.16589,121.40487],[23.16326,121.40408],[23.16095,121.403],[23.15906,121.4012],[23.1564,121.40012],[23.15305,121.39837],[23.15134,121.39748],[23.14463,121.39659],[23.13962,121.39657],[23.13505,121.39691],[23.12786,121.39738],[23.12672,121.39697],[23.1215,121.39386],[23.11907,121.39188],[23.11221,121.38625],[23.10991,121.38434],[23.10725,121.38189],[23.10445,121.37928],[23.10313,121.37643],[23.10081,121.37194],[23.10006,121.37249],[23.10074,121.37108],[23.10087,121.36768],[23.09927,121.36549],[23.09713,121.36268],[23.09713,121.36015],[23.09527,121.3577],[23.09367,121.35692],[23.09157,121.35624],[23.0903,121.3564],[23.08709,121.35543],[23.08535,121.35499],[23.08385,121.35359],[23.08205,121.3537],[23.08047,121.35366],[23.07764,121.35333],[23.07493,121.35157],[23.07163,121.34894],[23.06878,121.34717],[23.06497,121.3457],[23.05918,121.34441],[23.05504,121.34422],[23.05209,121.34399],[23.04841,121.34242],[23.04445,121.34191],[23.04028,121.33917],[23.03654,121.33717],[23.03138,121.33457],[23.02832,121.33252],[23.02528,121.33051],[23.02427,121.32982],[23.0203,121.32806],[23.015,121.32497],[23.01137,121.32374],[23.00875,121.32366],[23.00634,121.32332],[23.00471,121.3218],[23.00233,121.31982],[23.00029,121.31788],[22.99701,121.31572],[22.99306,121.31348],[22.99159,121.31385],[22.98688,121.31199],[22.97888,121.30894],[22.97467,121.30702],[22.97076,121.30636],[22.96738,121.30343],[22.96452,121.29841],[22.96297,121.29654],[22.96076,121.29313],[22.95933,121.2901],[22.95582,121.28677],[22.95333,121.28298],[22.95279,121.28153],[22.95172,121.28181],[22.95008,121.28161],[22.94786,121.28061],[22.94627,121.27988],[22.94343,121.27876],[22.94246,121.27752],[22.93646,121.27647],[22.93398,121.27489],[22.92875,121.27041],[22.92751,121.26888],[22.92492,121.26724],[22.92309,121.2661],[22.92022,121.26486],[22.91771,121.26414],[22.91599,121.26412],[22.913,121.26283],[22.90912,121.2607],[22.90713,121.25963],[22.90434,121.2578],[22.90304,121.25579],[22.903,121.25265],[22.90207,121.25129],[22.89867,121.24948],[22.89608,121.24816],[22.89243,121.2467],[22.8899,121.24494],[22.88865,121.24294],[22.88734,121.24],[22.88582,121.23783],[22.8842,121.23561],[22.88232,121.23371],[22.88029,121.23197],[22.87674,121.22967],[22.87532,121.22892],[22.87247,121.22681],[22.86853,121.22306],[22.86797,121.2198],[22.86699,121.21712],[22.86664,121.21518],[22.86491,121.2126],[22.86545,121.20911],[22.86438,121.20651],[22.86227,121.20521],[22.86167,121.20305],[22.86145,121.20196],[22.85908,121.19947],[22.85761,121.19852],[22.85622,121.1979],[22.85378,121.19389],[22.85111,121.1916],[22.84964,121.18992],[22.84814,121.18854],[22.84621,121.18853],[22.83893,121.18727],[22.83588,121.1861],[22.83147,121.185],[22.82865,121.1857],[22.8258,121.18853],[22.82418,121.18902],[22.82094,121.18891],[22.81907,121.18916],[22.81722,121.19097],[22.81512,121.19293],[22.81319,121.19345],[22.81002,121.19493],[22.80577,121.19662],[22.80274,121.19675],[22.79842,121.19646],[22.79563,121.19498],[22.79371,121.19304],[22.79344,121.19175],[22.79402,121.18875],[22.79406,121.18727],[22.79361,121.18619],[22.79097,121.18487],[22.78903,121.18356],[22.78599,121.18129],[22.78081,121.1787],[22.77818,121.17703],[22.77575,121.17288],[22.7645,121.16312],[22.76327,121.16283],[22.75832,121.16349],[22.7568,121.16274],[22.75604,121.16197],[22.75281,121.15888],[22.74959,121.15521],[22.75263,121.15152],[22.7551,121.14853],[22.75679,121.1465],[22.7583,121.14391]]},{"id":"7","label":"7 · Тайдун → Фанляо","color":"#B07214","km":120.2,"up":700,"line":[[22.7583,121.14391],[22.75379,121.14531],[22.74817,121.14386],[22.7441,121.14466],[22.73456,121.13239],[22.72798,121.11896],[22.72492,121.11206],[22.72785,121.1058],[22.72682,121.10211],[22.7221,121.08785],[22.71689,121.08018],[22.71054,121.07165],[22.71063,121.06795],[22.70695,121.05909],[22.70293,121.05382],[22.69495,121.04912],[22.68808,121.04541],[22.68138,121.0427],[22.6735,121.03887],[22.66862,121.03408],[22.66373,121.02941],[22.6586,121.02587],[22.65139,121.02137],[22.64715,121.01925],[22.64259,121.01714],[22.63877,121.01625],[22.63184,121.01384],[22.62489,121.0122],[22.61905,121.01008],[22.61466,121.00781],[22.60962,121.00566],[22.60341,121.00128],[22.59883,120.99558],[22.59071,120.99377],[22.58465,120.995],[22.57527,120.99011],[22.57225,120.98476],[22.57007,120.98217],[22.56774,120.9812],[22.564,120.97942],[22.5631,120.97827],[22.55856,120.97726],[22.55761,120.97605],[22.55369,120.97474],[22.55139,120.97345],[22.54956,120.97323],[22.54802,120.97173],[22.54646,120.97232],[22.54517,120.97156],[22.54043,120.97034],[22.53758,120.9697],[22.53456,120.96904],[22.52209,120.96551],[22.51767,120.96329],[22.51092,120.96079],[22.504,120.95793],[22.49806,120.95688],[22.49337,120.95511],[22.48551,120.95327],[22.47746,120.95061],[22.47328,120.94936],[22.4671,120.94778],[22.46263,120.94608],[22.45918,120.94161],[22.45538,120.94319],[22.45128,120.94301],[22.44559,120.94022],[22.43737,120.93702],[22.43378,120.93546],[22.42914,120.934],[22.42201,120.93128],[22.41628,120.92718],[22.41267,120.92606],[22.40745,120.9236],[22.40428,120.92245],[22.3985,120.92075],[22.39588,120.91924],[22.39334,120.91765],[22.38863,120.91505],[22.3853,120.91302],[22.37888,120.91192],[22.36948,120.90988],[22.36341,120.9073],[22.3587,120.90654],[22.35675,120.90402],[22.35491,120.90206],[22.35537,120.89941],[22.35559,120.89692],[22.35519,120.89395],[22.35385,120.89309],[22.35323,120.89124],[22.35016,120.89056],[22.35121,120.89072],[22.35202,120.88911],[22.34867,120.88765],[22.3456,120.88461],[22.34347,120.88429],[22.34212,120.88561],[22.34109,120.89305],[22.3377,120.89388],[22.33209,120.89324],[22.32231,120.89179],[22.3113,120.89097],[22.30366,120.88912],[22.29734,120.88873],[22.29472,120.88689],[22.29381,120.88223],[22.2907,120.87885],[22.28994,120.87411],[22.28706,120.87237],[22.28494,120.87155],[22.28256,120.8721],[22.2814,120.87183],[22.28141,120.86978],[22.27968,120.86809],[22.27889,120.86871],[22.27848,120.8679],[22.27659,120.86706],[22.27717,120.8656],[22.27766,120.86395],[22.27768,120.86231],[22.2756,120.86224],[22.27389,120.86248],[22.27152,120.86258],[22.26933,120.8621],[22.26833,120.85904],[22.2698,120.85779],[22.26723,120.85722],[22.268,120.85559],[22.26836,120.85404],[22.26936,120.853],[22.27097,120.85153],[22.26909,120.85114],[22.26757,120.84998],[22.26497,120.84965],[22.26225,120.84954],[22.26179,120.8469],[22.26122,120.8451],[22.25977,120.84477],[22.25935,120.84257],[22.25849,120.84202],[22.25417,120.84139],[22.25215,120.84116],[22.24982,120.83773],[22.24816,120.8385],[22.24733,120.83679],[22.24707,120.83537],[22.24645,120.83485],[22.2448,120.83515],[22.24405,120.83408],[22.24359,120.83232],[22.2441,120.83054],[22.24464,120.82901],[22.2435,120.82695],[22.24472,120.82386],[22.24482,120.82206],[22.24476,120.8196],[22.2438,120.81655],[22.24336,120.81363],[22.24237,120.81087],[22.24115,120.80932],[22.23992,120.8076],[22.23824,120.80698],[22.23879,120.80407],[22.23602,120.80263],[22.23439,120.80213],[22.23283,120.80126],[22.23134,120.80064],[22.22988,120.79971],[22.2298,120.79797],[22.22698,120.79676],[22.22487,120.79614],[22.22169,120.79537],[22.21524,120.79253],[22.21427,120.79002],[22.21471,120.78616],[22.21347,120.78087],[22.21507,120.77705],[22.21617,120.77402],[22.2155,120.77207],[22.21491,120.76908],[22.21365,120.76713],[22.21141,120.7637],[22.21086,120.76156],[22.20975,120.75882],[22.20922,120.75501],[22.2075,120.75213],[22.20532,120.75003],[22.20393,120.74521],[22.20363,120.74214],[22.20773,120.74043],[22.20928,120.73794],[22.21114,120.73741],[22.21011,120.73417],[22.21055,120.73122],[22.20974,120.72714],[22.20682,120.72074],[22.2071,120.71605],[22.2077,120.71203],[22.20654,120.70447],[22.20793,120.69882],[22.20534,120.68885],[22.20641,120.68739],[22.21267,120.68422],[22.2198,120.67867],[22.22476,120.6777],[22.22867,120.67578],[22.2378,120.6699],[22.24304,120.66488],[22.24999,120.65724],[22.2575,120.65357],[22.26448,120.65333],[22.26911,120.65264],[22.27586,120.64962],[22.28144,120.64806],[22.28677,120.64534],[22.29409,120.64419],[22.30222,120.64345],[22.30793,120.64189],[22.3132,120.63764],[22.32068,120.63156],[22.32476,120.62721],[22.32897,120.62161],[22.33522,120.61509],[22.34132,120.61291],[22.347,120.60919],[22.35081,120.60363],[22.35545,120.60054],[22.36075,120.60011],[22.36424,120.59681],[22.36717,120.59388]]},{"id":"8","label":"8 · Фанляо → Юйцзин","color":"#5E8C4A","km":107.8,"up":230,"line":[[22.36717,120.59388],[22.36949,120.59257],[22.37206,120.59306],[22.38154,120.59651],[22.38854,120.59372],[22.40292,120.58898],[22.4192,120.58356],[22.42316,120.58056],[22.43571,120.56949],[22.4454,120.55995],[22.45393,120.55339],[22.45946,120.55046],[22.4655,120.54951],[22.47389,120.54645],[22.48698,120.54111],[22.50759,120.53279],[22.5105,120.53179],[22.52122,120.53051],[22.52885,120.53298],[22.53468,120.53536],[22.53704,120.54177],[22.5411,120.55321],[22.54368,120.55501],[22.55078,120.55566],[22.56016,120.55568],[22.56488,120.54752],[22.56769,120.54423],[22.57426,120.54478],[22.58753,120.5524],[22.59295,120.55609],[22.59775,120.55884],[22.60293,120.56114],[22.61003,120.55939],[22.61976,120.55724],[22.62376,120.5558],[22.62995,120.5461],[22.63265,120.54301],[22.63687,120.53922],[22.64385,120.53296],[22.65247,120.5245],[22.65557,120.51903],[22.6581,120.51459],[22.66055,120.5102],[22.66217,120.50732],[22.66328,120.50533],[22.66488,120.50249],[22.6659,120.50069],[22.66703,120.49869],[22.66904,120.49502],[22.67001,120.49208],[22.6704,120.48986],[22.67152,120.49083],[22.67424,120.49064],[22.68014,120.49243],[22.6823,120.49316],[22.68427,120.49499],[22.68714,120.49438],[22.69185,120.49627],[22.69331,120.49781],[22.69572,120.49917],[22.69752,120.50084],[22.69892,120.50189],[22.70306,120.50331],[22.70451,120.50413],[22.70763,120.50633],[22.7117,120.50866],[22.71375,120.51099],[22.71662,120.51252],[22.71955,120.5133],[22.72183,120.51135],[22.72298,120.5117],[22.72434,120.50968],[22.72661,120.51071],[22.72837,120.51262],[22.73239,120.51305],[22.73631,120.50775],[22.73836,120.5058],[22.74403,120.50566],[22.74893,120.50396],[22.7506,120.50362],[22.75414,120.503],[22.758,120.50327],[22.76154,120.50427],[22.77293,120.5027],[22.77862,120.50272],[22.77953,120.50225],[22.78179,120.50208],[22.78453,120.50156],[22.78681,120.50546],[22.79585,120.50264],[22.80255,120.50133],[22.80093,120.49492],[22.80177,120.49138],[22.80268,120.49161],[22.80776,120.49159],[22.81634,120.49182],[22.81888,120.49149],[22.82165,120.49241],[22.82757,120.49323],[22.83263,120.49387],[22.83648,120.49412],[22.84238,120.4955],[22.84675,120.49493],[22.8568,120.49751],[22.86561,120.50126],[22.86782,120.49782],[22.87246,120.49761],[22.87598,120.49756],[22.8793,120.4963],[22.87928,120.49342],[22.88133,120.49305],[22.88184,120.49111],[22.88125,120.49062],[22.88179,120.48845],[22.88334,120.48474],[22.88493,120.48404],[22.88494,120.48199],[22.88713,120.48204],[22.89055,120.48212],[22.89139,120.48016],[22.89179,120.47865],[22.89333,120.47817],[22.89386,120.47774],[22.89521,120.47676],[22.89643,120.4747],[22.89694,120.47339],[22.89639,120.47169],[22.89667,120.47011],[22.89719,120.46896],[22.89907,120.46964],[22.9024,120.47115],[22.90565,120.46987],[22.90884,120.47043],[22.90984,120.46731],[22.91124,120.46619],[22.91468,120.46426],[22.91743,120.46206],[22.91761,120.46055],[22.92013,120.46237],[22.92281,120.46519],[22.92495,120.46756],[22.92522,120.46891],[22.92946,120.46987],[22.93441,120.4706],[22.93777,120.46818],[22.93878,120.46722],[22.94179,120.46867],[22.94572,120.46651],[22.94567,120.46407],[22.94956,120.46455],[22.95125,120.46233],[22.95344,120.46175],[22.95548,120.46264],[22.96116,120.46461],[22.96439,120.46502],[22.97284,120.46828],[22.97984,120.46956],[22.98193,120.46961],[22.98917,120.46878],[22.991,120.46741],[22.99367,120.46723],[22.99696,120.46807],[22.99941,120.46784],[23.00285,120.46914],[23.00554,120.46864],[23.00748,120.47005],[23.0098,120.46935],[23.01341,120.47023],[23.01615,120.47321],[23.01802,120.47369],[23.01951,120.47445],[23.02393,120.47265],[23.02756,120.47292],[23.03061,120.4741],[23.0378,120.47762],[23.04112,120.4769],[23.04196,120.47618],[23.04333,120.47644],[23.04457,120.47428],[23.04502,120.47123],[23.04591,120.47056],[23.04639,120.46958],[23.04698,120.46786],[23.04765,120.46674],[23.04882,120.46621],[23.04978,120.46559],[23.05088,120.46443],[23.05202,120.46425],[23.05279,120.46334],[23.05342,120.4632],[23.05499,120.46437],[23.05566,120.46451],[23.05684,120.46464],[23.05794,120.46472],[23.05882,120.46422],[23.05921,120.46352],[23.06115,120.46286],[23.06198,120.46295],[23.06298,120.46437],[23.06355,120.46519],[23.06462,120.46412],[23.06547,120.46486],[23.06721,120.46396],[23.06747,120.46491],[23.06882,120.46537],[23.0714,120.46637],[23.07341,120.4654],[23.07546,120.46465],[23.07537,120.46255],[23.07733,120.46224],[23.08003,120.46185],[23.08127,120.4633],[23.08233,120.46479],[23.08361,120.46581],[23.08486,120.46681],[23.08686,120.46657],[23.08782,120.46605],[23.08938,120.46716],[23.09099,120.46688],[23.09295,120.46626],[23.09393,120.46333],[23.09991,120.46367],[23.10201,120.46295],[23.10221,120.4617],[23.10403,120.4588],[23.10682,120.45731],[23.11308,120.4597],[23.11531,120.45857],[23.11939,120.4583],[23.12142,120.46164],[23.11997,120.46]]},{"id":"9","label":"9 · Юйцзин → Чжушань","color":"#5E8C4A","km":119.6,"up":280,"line":[[23.11997,120.46],[23.12235,120.45333],[23.12339,120.44875],[23.12271,120.44463],[23.12599,120.44397],[23.13131,120.44204],[23.13602,120.43913],[23.13872,120.438],[23.13869,120.43408],[23.142,120.43171],[23.14366,120.43108],[23.14557,120.42978],[23.14622,120.42764],[23.14501,120.42614],[23.14427,120.42354],[23.14643,120.41952],[23.14749,120.41799],[23.14729,120.41588],[23.14859,120.41231],[23.15217,120.40847],[23.15362,120.40537],[23.1541,120.40145],[23.15507,120.40135],[23.15693,120.39953],[23.1568,120.39663],[23.15597,120.39354],[23.15517,120.39142],[23.1548,120.38982],[23.15432,120.38814],[23.15604,120.38686],[23.15716,120.3865],[23.15783,120.38581],[23.15873,120.38399],[23.15948,120.3818],[23.15946,120.37996],[23.15909,120.37543],[23.15984,120.3729],[23.16133,120.3704],[23.16501,120.36715],[23.16795,120.36605],[23.17169,120.36442],[23.174,120.36385],[23.17593,120.36277],[23.18145,120.35982],[23.18335,120.35485],[23.18744,120.35335],[23.18993,120.35307],[23.19875,120.35146],[23.20781,120.35111],[23.20969,120.35053],[23.21085,120.35054],[23.21335,120.35021],[23.21523,120.34959],[23.22145,120.34954],[23.22533,120.35087],[23.22782,120.35079],[23.2308,120.35154],[23.23312,120.35391],[23.23557,120.35419],[23.24125,120.35285],[23.2473,120.3563],[23.2515,120.36033],[23.25701,120.36576],[23.25838,120.36812],[23.25801,120.37079],[23.25888,120.37176],[23.2643,120.37699],[23.26863,120.38127],[23.27236,120.38395],[23.27969,120.38362],[23.28467,120.38336],[23.29291,120.38388],[23.29452,120.38541],[23.29885,120.38931],[23.30284,120.39374],[23.30522,120.39752],[23.30759,120.39977],[23.30828,120.4],[23.31143,120.4006],[23.31928,120.40375],[23.32526,120.40519],[23.32905,120.40701],[23.33506,120.40664],[23.34439,120.41155],[23.34859,120.41471],[23.35091,120.41593],[23.35111,120.41976],[23.35123,120.42174],[23.35195,120.42474],[23.35422,120.42386],[23.35599,120.42146],[23.36178,120.42037],[23.36642,120.41253],[23.3699,120.4129],[23.37546,120.41675],[23.37875,120.4168],[23.38259,120.4155],[23.39076,120.41211],[23.39372,120.41193],[23.39918,120.41129],[23.40614,120.41349],[23.41065,120.41583],[23.41482,120.41934],[23.41566,120.42062],[23.41841,120.42257],[23.41844,120.4239],[23.4237,120.43163],[23.42873,120.43352],[23.43288,120.43596],[23.43354,120.43893],[23.43814,120.44515],[23.43848,120.45044],[23.43948,120.45383],[23.44448,120.47093],[23.44788,120.4823],[23.44696,120.48419],[23.44224,120.49117],[23.44362,120.49356],[23.44541,120.496],[23.44806,120.50185],[23.45077,120.50149],[23.45043,120.50035],[23.45077,120.501],[23.44918,120.50182],[23.44649,120.49685],[23.44511,120.4951],[23.44244,120.49195],[23.44244,120.4898],[23.44808,120.48258],[23.44929,120.48164],[23.45314,120.47747],[23.45649,120.47485],[23.45934,120.47152],[23.46319,120.47115],[23.46484,120.46865],[23.46844,120.46625],[23.46889,120.46492],[23.46982,120.45935],[23.47268,120.45679],[23.47454,120.45651],[23.4768,120.45621],[23.48015,120.4554],[23.4849,120.4547],[23.48716,120.45368],[23.4902,120.45326],[23.49547,120.45242],[23.4988,120.45132],[23.50206,120.44951],[23.50875,120.44656],[23.51281,120.44384],[23.51799,120.44088],[23.52263,120.43977],[23.53048,120.43752],[23.53373,120.43679],[23.53801,120.4357],[23.54543,120.43329],[23.55252,120.43395],[23.55667,120.43362],[23.56172,120.43457],[23.56636,120.43494],[23.57381,120.43767],[23.58005,120.44007],[23.58493,120.44193],[23.58933,120.44345],[23.59324,120.44494],[23.60072,120.44559],[23.60376,120.44722],[23.60528,120.44953],[23.60653,120.45719],[23.60873,120.4605],[23.62236,120.46764],[23.62925,120.46865],[23.63327,120.46819],[23.64288,120.47024],[23.65173,120.47211],[23.66084,120.47405],[23.66474,120.47486],[23.66791,120.47696],[23.66786,120.47913],[23.66825,120.48002],[23.66846,120.48176],[23.67448,120.48578],[23.67757,120.48866],[23.68038,120.49216],[23.68352,120.49315],[23.68625,120.49765],[23.69276,120.51117],[23.69628,120.52151],[23.69441,120.52385],[23.69521,120.52847],[23.69576,120.53176],[23.69679,120.53796],[23.69804,120.5433],[23.70028,120.54835],[23.70314,120.55397],[23.70641,120.55555],[23.7127,120.55694],[23.71429,120.56108],[23.71618,120.56606],[23.71872,120.5733],[23.72032,120.57784],[23.72171,120.58163],[23.72284,120.58352],[23.72679,120.58823],[23.72937,120.59126],[23.7325,120.59497],[23.73492,120.59693],[23.73815,120.59949],[23.74148,120.60323],[23.74334,120.60562],[23.74794,120.60874],[23.75033,120.60999],[23.7526,120.61114],[23.75579,120.61052],[23.76029,120.61182],[23.76322,120.61545],[23.77129,120.62703],[23.77216,120.63194],[23.77264,120.6393],[23.77058,120.6439],[23.7678,120.64508],[23.76341,120.64811],[23.75881,120.65902],[23.75762,120.66603],[23.75673,120.67164],[23.75473,120.6737],[23.75445,120.67711],[23.75741,120.67941],[23.75969,120.68281],[23.76035,120.68672],[23.76003,120.69001]]},{"id":"10","label":"10 · Чжушань → Мяоли","color":"#5E8C4A","km":132.1,"up":540,"line":[[23.76003,120.69001],[23.76228,120.69724],[23.76469,120.70376],[23.76776,120.70674],[23.77109,120.70744],[23.7757,120.70977],[23.77863,120.71234],[23.78451,120.71247],[23.78696,120.71015],[23.79138,120.70882],[23.79793,120.71248],[23.80383,120.7149],[23.812,120.70961],[23.82563,120.70511],[23.83125,120.70415],[23.83742,120.7014],[23.8379,120.69796],[23.84766,120.69482],[23.85155,120.69167],[23.8543,120.68919],[23.85758,120.68806],[23.86,120.68611],[23.86189,120.68644],[23.86257,120.68344],[23.86724,120.68339],[23.87157,120.68217],[23.87397,120.68173],[23.8768,120.681],[23.87958,120.6805],[23.88159,120.6811],[23.88684,120.67985],[23.88922,120.67842],[23.89211,120.67757],[23.89337,120.67625],[23.89482,120.67615],[23.8976,120.67581],[23.90162,120.67397],[23.90505,120.6729],[23.90663,120.67996],[23.91431,120.67799],[23.91592,120.68169],[23.91852,120.68702],[23.92387,120.68807],[23.93295,120.69392],[23.93919,120.69727],[23.9418,120.6972],[23.94741,120.69275],[23.95283,120.68793],[23.957,120.68614],[23.95846,120.68288],[23.96323,120.6783],[23.96826,120.67752],[23.97494,120.68044],[23.98004,120.6798],[23.98309,120.6817],[23.99329,120.68748],[24.00052,120.69044],[24.00341,120.69388],[24.0131,120.69578],[24.02182,120.6964],[24.02968,120.69689],[24.03459,120.69389],[24.04212,120.69183],[24.04439,120.69078],[24.04966,120.69111],[24.05516,120.693],[24.06167,120.69252],[24.06603,120.69437],[24.07103,120.69203],[24.07343,120.69282],[24.08067,120.68871],[24.08884,120.68738],[24.0929,120.69011],[24.09663,120.68686],[24.1011,120.68799],[24.10616,120.69034],[24.10887,120.69374],[24.11266,120.69491],[24.1148,120.69532],[24.11743,120.69676],[24.121,120.69848],[24.12452,120.70024],[24.12814,120.70164],[24.13592,120.70095],[24.14012,120.70138],[24.1446,120.70095],[24.15158,120.70142],[24.1578,120.70485],[24.16306,120.70445],[24.16949,120.70584],[24.17279,120.70878],[24.17733,120.7104],[24.18306,120.71194],[24.18718,120.71122],[24.19122,120.71206],[24.19516,120.71327],[24.20151,120.71282],[24.2046,120.71642],[24.21046,120.7165],[24.21798,120.71825],[24.22094,120.72114],[24.22481,120.72203],[24.22818,120.72097],[24.23153,120.72003],[24.23296,120.7241],[24.23629,120.72665],[24.24177,120.72933],[24.24651,120.73265],[24.24827,120.73909],[24.25137,120.74214],[24.25481,120.74494],[24.25906,120.74496],[24.26284,120.74564],[24.26605,120.74689],[24.26929,120.74738],[24.27206,120.74797],[24.27419,120.7478],[24.27575,120.75366],[24.27867,120.76626],[24.27713,120.77633],[24.27626,120.77847],[24.27499,120.78204],[24.27415,120.7878],[24.27191,120.79326],[24.26841,120.80192],[24.26553,120.80784],[24.2614,120.81433],[24.26018,120.81694],[24.26075,120.82556],[24.25999,120.82999],[24.26436,120.82817],[24.26757,120.82421],[24.27283,120.82116],[24.27948,120.81558],[24.28176,120.81081],[24.28396,120.80643],[24.28535,120.79951],[24.28535,120.79653],[24.2887,120.79628],[24.29265,120.80108],[24.29693,120.80205],[24.30159,120.80125],[24.30389,120.80121],[24.30331,120.80492],[24.30326,120.80905],[24.30474,120.81257],[24.30965,120.82022],[24.31064,120.82502],[24.30996,120.82967],[24.31185,120.82662],[24.31455,120.82394],[24.31937,120.82367],[24.3239,120.82414],[24.32842,120.82004],[24.32974,120.81691],[24.33156,120.81299],[24.33281,120.80949],[24.33441,120.8066],[24.33557,120.80835],[24.33563,120.81046],[24.33707,120.80979],[24.33967,120.81261],[24.33991,120.81562],[24.34057,120.82036],[24.33921,120.82292],[24.34161,120.82668],[24.34807,120.82752],[24.35015,120.83013],[24.35407,120.83323],[24.35582,120.83616],[24.3619,120.83764],[24.36418,120.8404],[24.36719,120.84147],[24.37048,120.84062],[24.37346,120.84236],[24.37596,120.84373],[24.37855,120.84478],[24.38024,120.84733],[24.38077,120.84991],[24.38368,120.85265],[24.38653,120.8555],[24.38937,120.85718],[24.39224,120.86053],[24.39583,120.86092],[24.39821,120.8636],[24.39763,120.86653],[24.39983,120.86759],[24.40275,120.86702],[24.40848,120.86526],[24.41385,120.86303],[24.41714,120.86296],[24.42763,120.86682],[24.43924,120.87192],[24.44367,120.87385],[24.44758,120.87391],[24.45199,120.8743],[24.45741,120.87552],[24.46275,120.87866],[24.46744,120.8784],[24.4677,120.8755],[24.46658,120.87042],[24.46699,120.86631],[24.46521,120.86378],[24.46582,120.85943],[24.46404,120.85636],[24.4654,120.84927],[24.46637,120.84308],[24.46705,120.83668],[24.46918,120.83355],[24.4723,120.82937],[24.47762,120.82554],[24.48439,120.82465],[24.4894,120.82416],[24.49384,120.82441],[24.49763,120.82546],[24.50203,120.82633],[24.50463,120.82879],[24.50833,120.83085],[24.51505,120.8306],[24.52153,120.83003],[24.53166,120.83159],[24.53554,120.83346],[24.54184,120.83549],[24.54466,120.83374],[24.5469,120.82734],[24.5481,120.82578],[24.55049,120.8232],[24.55175,120.81971],[24.55319,120.81731],[24.55774,120.81679],[24.55998,120.82002]]},{"id":"11","label":"11 · Мяоли → Тайбэй","color":"#5E8C4A","km":125.6,"up":550,"line":[[24.55998,120.82002],[24.56256,120.82264],[24.56701,120.82273],[24.56983,120.823],[24.57214,120.82329],[24.57548,120.82479],[24.57895,120.82441],[24.58211,120.82505],[24.58702,120.82506],[24.59331,120.82423],[24.60011,120.82876],[24.59929,120.8334],[24.6014,120.83611],[24.60433,120.83594],[24.60551,120.8385],[24.60853,120.84003],[24.6114,120.84142],[24.61106,120.84699],[24.61084,120.85097],[24.61394,120.85429],[24.61608,120.85768],[24.62007,120.85782],[24.62411,120.86092],[24.62854,120.86569],[24.62992,120.86633],[24.63229,120.8651],[24.63473,120.86448],[24.63764,120.86431],[24.64031,120.86561],[24.64429,120.86986],[24.64755,120.87405],[24.64863,120.87542],[24.65617,120.87703],[24.66158,120.87833],[24.66504,120.88027],[24.66921,120.88241],[24.67276,120.88888],[24.67763,120.89749],[24.68347,120.90579],[24.68787,120.91257],[24.68808,120.91925],[24.68688,120.92482],[24.68633,120.92948],[24.68598,120.93483],[24.68196,120.94199],[24.68033,120.94728],[24.68092,120.9556],[24.68454,120.95849],[24.68801,120.95992],[24.68954,120.9604],[24.68494,120.95956],[24.68517,120.96519],[24.68834,120.96972],[24.68885,120.97559],[24.69372,120.97622],[24.69669,120.98505],[24.70037,120.98787],[24.69978,120.99244],[24.70005,120.99678],[24.69876,120.9996],[24.69796,121.00218],[24.69858,121.00571],[24.6943,121.00996],[24.69069,121.01447],[24.6872,121.01783],[24.68604,121.02385],[24.68777,121.02825],[24.69186,121.03183],[24.69648,121.03271],[24.69895,121.03608],[24.70191,121.03999],[24.70195,121.04334],[24.70369,121.0474],[24.70321,121.05175],[24.70412,121.05467],[24.70203,121.05786],[24.70572,121.0627],[24.70838,121.06719],[24.71179,121.07022],[24.71488,121.07105],[24.71907,121.0742],[24.72208,121.07559],[24.72475,121.08112],[24.72706,121.08615],[24.72475,121.09011],[24.72193,121.09531],[24.72339,121.09932],[24.72197,121.10764],[24.7203,121.11691],[24.71973,121.12248],[24.7261,121.1261],[24.72642,121.12877],[24.72426,121.13327],[24.72034,121.1375],[24.71671,121.14354],[24.71742,121.1459],[24.71719,121.1494],[24.71795,121.15463],[24.72185,121.15787],[24.72691,121.15713],[24.73135,121.15943],[24.73656,121.16219],[24.74293,121.16245],[24.7446,121.16659],[24.74808,121.1687],[24.75234,121.17158],[24.757,121.17266],[24.76066,121.17126],[24.76581,121.17285],[24.77104,121.17423],[24.77451,121.17608],[24.77879,121.17709],[24.7841,121.17869],[24.79051,121.17993],[24.79451,121.18359],[24.79995,121.18552],[24.80132,121.18613],[24.80301,121.19013],[24.80581,121.19492],[24.81144,121.19887],[24.81825,121.20199],[24.82229,121.20163],[24.82588,121.20351],[24.82502,121.20799],[24.82355,121.21124],[24.82152,121.21375],[24.82099,121.21672],[24.81964,121.21819],[24.81839,121.21999],[24.8176,121.2228],[24.81892,121.22654],[24.82305,121.23153],[24.82588,121.23818],[24.82714,121.24236],[24.82528,121.24799],[24.82549,121.252],[24.8226,121.25878],[24.82564,121.26454],[24.82969,121.26947],[24.83591,121.27178],[24.84184,121.27229],[24.84955,121.27536],[24.8532,121.2799],[24.85759,121.28308],[24.86174,121.2827],[24.86662,121.28417],[24.87461,121.28648],[24.87908,121.28844],[24.88098,121.29024],[24.88406,121.29338],[24.88838,121.29774],[24.89288,121.30043],[24.89601,121.30196],[24.89388,121.3055],[24.8953,121.31203],[24.89424,121.31615],[24.89487,121.31892],[24.89579,121.32236],[24.89354,121.32447],[24.89215,121.32762],[24.89587,121.33183],[24.89429,121.33277],[24.89229,121.33415],[24.89405,121.33522],[24.89788,121.33776],[24.9016,121.34102],[24.90443,121.34603],[24.9028,121.34961],[24.90342,121.35493],[24.90619,121.36012],[24.90743,121.36466],[24.91468,121.36604],[24.92395,121.36833],[24.93279,121.37017],[24.93612,121.37027],[24.93876,121.36957],[24.93936,121.36968],[24.93924,121.3693],[24.94061,121.3687],[24.94115,121.37219],[24.93791,121.37768],[24.93925,121.38053],[24.93651,121.38914],[24.93981,121.39527],[24.94204,121.39907],[24.94527,121.4026],[24.95002,121.40617],[24.95208,121.4097],[24.95493,121.41124],[24.95879,121.41146],[24.96272,121.41168],[24.96453,121.41475],[24.96811,121.4248],[24.97133,121.42977],[24.97654,121.43504],[24.98254,121.43819],[24.9897,121.43974],[24.99461,121.43986],[24.99659,121.43971],[25.00285,121.44028],[25.00994,121.44125],[25.0157,121.44339],[25.02088,121.44659],[25.02443,121.44992],[25.02937,121.45604],[25.03326,121.46292],[25.03637,121.47016],[25.03788,121.4771],[25.03608,121.48166],[25.03556,121.48189],[25.03528,121.48875],[25.03632,121.49092],[25.03895,121.4951],[25.03887,121.49617],[25.04021,121.50101],[25.03973,121.50427],[25.03921,121.50778],[25.03871,121.51374],[25.03838,121.51772],[25.03779,121.51906],[25.03535,121.5241],[25.03386,121.52738],[25.03346,121.53212],[25.03339,121.5349],[25.0333,121.53947],[25.03314,121.54367],[25.03307,121.54846],[25.03309,121.55232],[25.03305,121.5558],[25.03297,121.56027],[25.033,121.56542]]},{"id":"R","label":"радиал · Улин 3275","color":"#6D7C77","km":29.8,"up":900,"line":[[24.1873,121.33812],[24.18763,121.3383],[24.18777,121.33852],[24.18751,121.33895],[24.18732,121.33979],[24.18726,121.34015],[24.18715,121.33987],[24.18689,121.33812],[24.18651,121.33773],[24.18633,121.33727],[24.18653,121.33606],[24.18688,121.33527],[24.18734,121.33484],[24.18773,121.33474],[24.18855,121.33472],[24.18912,121.33424],[24.18916,121.33407],[24.18833,121.3338],[24.18805,121.33343],[24.18789,121.33281],[24.18752,121.33248],[24.18733,121.33231],[24.18679,121.33143],[24.18663,121.33103],[24.18693,121.33023],[24.18721,121.32936],[24.18725,121.32883],[24.18729,121.32782],[24.18686,121.3276],[24.18671,121.3272],[24.18637,121.32671],[24.18607,121.32613],[24.18549,121.32577],[24.18523,121.32584],[24.18487,121.32639],[24.18407,121.32674],[24.18283,121.3267],[24.18231,121.32637],[24.18177,121.32508],[24.18177,121.32484],[24.18207,121.3244],[24.18244,121.32366],[24.18236,121.32346],[24.18127,121.32299],[24.18072,121.32277],[24.18059,121.32245],[24.18083,121.32117],[24.18081,121.32049],[24.18096,121.31974],[24.18083,121.31912],[24.18046,121.31848],[24.1797,121.31781],[24.17949,121.31761],[24.17945,121.31738],[24.17979,121.31671],[24.17988,121.31635],[24.17984,121.31591],[24.17998,121.31564],[24.1804,121.31515],[24.18043,121.31458],[24.1802,121.3144],[24.17936,121.31406],[24.17929,121.31371],[24.17947,121.31345],[24.18037,121.31286],[24.18061,121.31253],[24.18054,121.31208],[24.18041,121.31157],[24.18052,121.31115],[24.18059,121.31052],[24.18082,121.31006],[24.18046,121.30927],[24.17996,121.30877],[24.17889,121.30741],[24.1787,121.30673],[24.17848,121.30611],[24.17874,121.30518],[24.17881,121.3045],[24.17864,121.30437],[24.17821,121.30424],[24.17774,121.30343],[24.17781,121.30329],[24.17817,121.30378],[24.17841,121.30391],[24.17846,121.30371],[24.17786,121.3028],[24.17759,121.3021],[24.17776,121.30192],[24.17796,121.30209],[24.17867,121.30322],[24.17949,121.30379],[24.18001,121.30429],[24.18016,121.30408],[24.18002,121.30378],[24.17962,121.30365],[24.17902,121.30279],[24.17876,121.30204],[24.17877,121.30144],[24.17847,121.3012],[24.17818,121.30091],[24.17758,121.30009],[24.17695,121.29968],[24.17685,121.29944],[24.17729,121.29948],[24.17758,121.29966],[24.17762,121.29948],[24.17693,121.29899],[24.17621,121.29885],[24.17575,121.29881],[24.17513,121.29837],[24.17495,121.29859],[24.17479,121.29948],[24.17438,121.29982],[24.17387,121.29994],[24.17381,121.29978],[24.17419,121.29964],[24.17426,121.29947],[24.17412,121.29942],[24.17365,121.29954],[24.17332,121.29941],[24.17291,121.29937],[24.17245,121.29854],[24.17224,121.29829],[24.17215,121.2975],[24.17136,121.29662],[24.17094,121.29577],[24.17058,121.29546],[24.17032,121.29523],[24.1703,121.2944],[24.17014,121.29419],[24.16976,121.29394],[24.16918,121.29303],[24.16917,121.2927],[24.16894,121.29223],[24.16857,121.29194],[24.1679,121.29115],[24.16745,121.29069],[24.16749,121.29038],[24.16728,121.28997],[24.16697,121.28991],[24.16652,121.28978],[24.16593,121.28951],[24.16554,121.28926],[24.16509,121.28881],[24.16478,121.28816],[24.1646,121.288],[24.16406,121.2881],[24.16349,121.28802],[24.1631,121.28816],[24.16265,121.2877],[24.16214,121.28739],[24.16067,121.28674],[24.15947,121.28672],[24.15899,121.28693],[24.15839,121.28669],[24.15763,121.28568],[24.15755,121.2854],[24.15783,121.28527],[24.15825,121.28549],[24.15927,121.285],[24.15984,121.28427],[24.16015,121.28403],[24.16027,121.28375],[24.16081,121.2836],[24.16113,121.2834],[24.16112,121.28283],[24.16136,121.28226],[24.16131,121.28204],[24.16106,121.28197],[24.16086,121.28228],[24.16089,121.28289],[24.16066,121.28318],[24.16006,121.28319],[24.1597,121.28324],[24.15942,121.28335],[24.15905,121.28367],[24.1588,121.28386],[24.15734,121.28348],[24.1569,121.28323],[24.15627,121.28312],[24.15571,121.2829],[24.1552,121.28293],[24.15478,121.28288],[24.15414,121.2829],[24.15348,121.28306],[24.15321,121.2834],[24.15196,121.28364],[24.15141,121.28387],[24.15121,121.28406],[24.15098,121.28393],[24.15037,121.28421],[24.14974,121.28423],[24.14909,121.28396],[24.14868,121.28393],[24.14836,121.28383],[24.14771,121.28356],[24.14732,121.28366],[24.14704,121.28395],[24.14644,121.28403],[24.14589,121.28437],[24.14539,121.28443],[24.14462,121.2847],[24.14417,121.28475],[24.14307,121.28455],[24.14223,121.28461],[24.142,121.28454],[24.14212,121.28361],[24.14193,121.28332],[24.14197,121.28274],[24.14197,121.28236],[24.14194,121.28198],[24.14166,121.28162],[24.14104,121.28136],[24.14063,121.28083],[24.13998,121.28072],[24.13987,121.28041],[24.13947,121.28038],[24.13918,121.27997],[24.13883,121.27984],[24.13806,121.27984],[24.13782,121.27947],[24.13747,121.2793],[24.13706,121.27916],[24.13673,121.27902],[24.13644,121.27863],[24.13642,121.27821],[24.13673,121.27753],[24.13695,121.27706],[24.1372,121.27688],[24.13728,121.27657],[24.13714,121.27611]],"dashed":true}];
+(function(){
+  var el = document.getElementById('map');
+  if (!el || !window.L || !window.__TRACKS) return;
+
+  // шаблон рендерит карточки без id — проставляем их по номеру этапа
+  var seen = {};
+  [].forEach.call(document.querySelectorAll('#stages .stage'), function(card){
+    var num = card.querySelector('.num');
+    if (!num) return;
+    var key = num.textContent.trim();
+    seen[key] = (seen[key] || 0) + 1;
+    // днёвки все помечены «R» — нумеруем, чтобы id остались уникальными
+    card.id = 'stage-' + key + (seen[key] > 1 ? '-' + seen[key] : '');
+  });
+  var map = L.map(el, {scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:17, attribution:'&copy; OpenStreetMap'
+  }).addTo(map);
+
+  var layers = {}, all = [];
+  window.__TRACKS.forEach(function(t){
+    var ln = L.polyline(t.line, {
+      color:t.color, weight:t.dashed?3:3.6, opacity:.85,
+      dashArray:t.dashed?'6,7':null, lineJoin:'round', lineCap:'round'
+    }).addTo(map);
+    ln.bindTooltip(t.label + ' · ' + t.km + ' км · +' + t.up + ' м', {sticky:true});
+    ln.on('click', function(){
+      var card = document.getElementById('stage-'+t.id) ||
+                 document.querySelector('[data-stage="'+t.id+'"]');
+      if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    layers[t.id] = ln; all.push(ln);
+    var last = t.line[t.line.length-1];
+    L.circleMarker(last, {radius:5, color:'#fff', weight:2,
+      fillColor:t.color, fillOpacity:1}).addTo(map)
+      .bindTooltip(t.label, {direction:'top'});
+  });
+
+  var group = L.featureGroup(all);
+  map.fitBounds(group.getBounds().pad(0.04));
+
+  var start = window.__TRACKS[0].line[0];
+  L.circleMarker(start, {radius:7, color:'#15181B', weight:3,
+    fillColor:'#F1F0EC', fillOpacity:1}).addTo(map)
+    .bindTooltip('старт и финиш · Тайбэй', {direction:'top'});
+
+  var pick = document.getElementById('daypick');
+  function reset(){
+    window.__TRACKS.forEach(function(t){
+      layers[t.id].setStyle({opacity:.85, weight:t.dashed?3:3.6});
+    });
+    map.fitBounds(group.getBounds().pad(0.04));
+    [].forEach.call(pick.children, function(b){ b.classList.remove('on'); });
+  }
+  if (pick){
+    var bAll = document.createElement('button');
+    bAll.textContent = 'все дни';
+    bAll.onclick = reset;
+    pick.appendChild(bAll);
+    window.__TRACKS.forEach(function(t){
+      var b = document.createElement('button');
+      b.innerHTML = '<i style="background:'+t.color+'"></i>' + t.id;
+      b.title = t.label;
+      b.onclick = function(){
+        window.__TRACKS.forEach(function(o){
+          layers[o.id].setStyle({opacity: o.id===t.id?1:.16,
+                                 weight: o.id===t.id?5:2.4});
+        });
+        map.fitBounds(layers[t.id].getBounds().pad(0.12));
+        [].forEach.call(pick.children, function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+      };
+      pick.appendChild(b);
+    });
+  }
+})();
+</script>
+
+<button class="themetoggle" id="themetoggle">тема</button>
+<script>
+(function(){
+  var root = document.documentElement, key='roadbook-theme';
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch(e){}
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('themetoggle').onclick = function(){
+    var cur = root.getAttribute('data-theme');
+    if (!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(key, next); } catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
